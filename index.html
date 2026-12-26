@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARVEL CHRONOLOGY — ROAD TO SECRET WARS 2027</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Bebas Neue, Oswald & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Bebas Neue"', 'sans-serif'],
+            heading: ['"Oswald"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#090B10',
+            panel: '#11141E',
+            marvelRed: '#E62429',
+            tvaGold: '#F59E0B',
+            quantumCyan: '#06B6D4',
+            mysticPurple: '#8B5CF6',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #090B10;
+      color: #F1F5F9;
+      font-family: 'Inter', sans-serif;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(230, 36, 41, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(139, 92, 246, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(6, 182, 212, 0.10), transparent 45%),
+        radial-gradient(circle at 80% 60%, rgba(245, 158, 11, 0.08), transparent 35%);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090B10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #272D40;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E62429;
+    }
+
+    /* Glass & Metallic Card Effects */
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(19, 23, 36, 0.88), rgba(12, 15, 24, 0.94));
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .marvel-card {
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .marvel-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.75);
+    }
+
+    .marvel-card.watched-card {
+      border-color: rgba(16, 185, 129, 0.42);
+      box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.15);
+    }
+
+    .marvel-card.highlight-pulse {
+      animation: pulseHighlight 1.8s ease-out;
+    }
+
+    @keyframes pulseHighlight {
+      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.85); border-color: #F59E0B; }
+      50% { box-shadow: 0 0 0 14px rgba(245, 158, 11, 0); border-color: #F59E0B; }
+      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+
+    /* Drag & Drop Visual Cue */
+    .dragging {
+      opacity: 0.45;
+      transform: scale(0.98);
+    }
+    .drag-over {
+      border-color: #F59E0B !important;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.6) !important;
+    }
+
+    /* Stylized Poster Placeholder Pattern */
+    .poster-grid-bg {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-marvelRed selection:text-white">
+
+  <!-- ==================== TOP NAVIGATION / HEADER ==================== -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#090B10]/90 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Marvel Logo & Title -->
+      <div class="flex items-center gap-3">
+        <div class="bg-marvelRed px-2.5 py-0.5 rounded-sm shadow-lg shadow-red-900/40 select-none">
+          <span class="font-display text-2xl sm:text-3xl tracking-wider text-white leading-none block">MARVEL</span>
+        </div>
+        <div>
+          <h1 class="font-heading text-sm sm:text-lg font-bold tracking-wider uppercase text-white leading-tight">
+            MULTIVERSE CHRONOLOGY TRACKER
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-400 tracking-wide">
+            Road to <span class="text-tvaGold font-semibold">Avengers: Secret Wars (2027)</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Primary Utility Actions -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openItemModal()" class="inline-flex items-center gap-1.5 bg-marvelRed hover:bg-red-600 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg shadow-lg shadow-red-950/50 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+          <span>Tambah Judul</span>
+        </button>
+
+        <button onclick="exportJSON()" title="Export backup JSON" class="inline-flex items-center gap-1.5 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-medium px-3 py-2 rounded-lg transition cursor-pointer">
+          <svg class="w-4 h-4 text-quantumCyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+          <span class="hidden sm:inline">Export</span>
+        </button>
+
+        <button onclick="document.getElementById('importFileInput').click()" title="Import backup JSON" class="inline-flex items-center gap-1.5 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-medium px-3 py-2 rounded-lg transition cursor-pointer">
+          <svg class="w-4 h-4 text-tvaGold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
+          <span class="hidden sm:inline">Import</span>
+        </button>
+        <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importJSON(event)" />
+
+        <button onclick="openResetModal()" title="Reset ke 138 data default" class="inline-flex items-center gap-1.5 bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-500/40 text-slate-300 hover:text-red-300 text-xs font-medium px-3 py-2 rounded-lg transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+          <span class="hidden sm:inline">Reset</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- 1. TOP PROGRESS & HIGHLIGHT DASHBOARD -->
+    <section class="space-y-4">
+      <!-- Overall Progress Bar Card -->
+      <div class="glass-panel rounded-2xl p-5 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-widest text-tvaGold">Status Maraton Multiverse</span>
+            <h2 class="font-display text-2xl sm:text-3xl tracking-wide text-white mt-0.5">
+              PROGRES KESELURUHAN TIMELINE
+            </h2>
+          </div>
+          <div class="text-left sm:text-right">
+            <span id="overallProgressText" class="font-heading text-xl sm:text-2xl font-bold text-white">0 / 138 Ditonton</span>
+            <span id="overallProgressPct" class="ml-2 inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-marvelRed/20 text-red-300 border border-marvelRed/40">0%</span>
+          </div>
+        </div>
+
+        <!-- Progress Track -->
+        <div class="w-full h-3.5 bg-slate-900/90 rounded-full overflow-hidden border border-white/10 p-0.5">
+          <div id="overallProgressBar" class="h-full rounded-full bg-gradient-to-r from-marvelRed via-tvaGold to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+        </div>
+
+        <!-- Mini Progress Pills per Babak -->
+        <div id="babakPillsContainer" class="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+      <!-- Side-by-Side Highlight Cards: Terakhir Ditonton & Lanjut Nonton -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- TERAKHIR DITONTON -->
+        <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-emerald-500 relative overflow-hidden">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-emerald-400">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Terakhir Ditonton
+            </span>
+            <span id="lastWatchedOrder" class="text-xs font-heading font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hidden">#-</span>
+          </div>
+          <div id="lastWatchedContent">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <!-- LANJUT NONTON -->
+        <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-tvaGold relative overflow-hidden">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-tvaGold">
+              <span class="w-2 h-2 rounded-full bg-tvaGold"></span>
+              Lanjut Nonton (Up Next)
+            </span>
+            <span id="upNextOrder" class="text-xs font-heading font-bold px-2 py-0.5 rounded bg-tvaGold/15 text-amber-300 border border-tvaGold/30 hidden">#-</span>
+          </div>
+          <div id="upNextContent">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SEARCH, FILTERS & VIEW MODE CONTROLS -->
+    <section class="glass-panel rounded-2xl p-4 space-y-3">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <!-- Search Input -->
+        <div class="md:col-span-4 relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari judul, tahun, universe, alasan..."
+            oninput="renderAll()"
+            class="w-full bg-slate-950/80 border border-white/10 focus:border-marvelRed focus:ring-1 focus:ring-marvelRed rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition"
+          />
+        </div>
+
+        <!-- Babak Filter -->
+        <div class="md:col-span-3">
+          <select id="filterBabak" onchange="renderAll()" class="w-full bg-slate-950/80 border border-white/10 focus:border-marvelRed rounded-xl px-3 py-2.5 text-sm text-slate-200 outline-none cursor-pointer">
+            <option value="all">Semua Babak (1 – 5)</option>
+            <option value="1">Babak 1: Infinity Saga (Earth-616)</option>
+            <option value="2">Babak 2: Semesta Lain (Pre-Incursion)</option>
+            <option value="3">Babak 3: Multiverse Saga → Doomsday</option>
+            <option value="4">Babak 4: Semesta Animasi Terkait</option>
+            <option value="5">Babak 5: Road to Secret Wars (2027)</option>
+          </select>
+        </div>
+
+        <!-- Status Filter -->
+        <div class="md:col-span-2">
+          <select id="filterStatus" onchange="renderAll()" class="w-full bg-slate-950/80 border border-white/10 focus:border-marvelRed rounded-xl px-3 py-2.5 text-sm text-slate-200 outline-none cursor-pointer">
+            <option value="all">Semua Status</option>
+            <option value="unwatched">Belum Ditonton</option>
+            <option value="watched">Sudah Ditonton</option>
+          </select>
+        </div>
+
+        <!-- Type Filter -->
+        <div class="md:col-span-2">
+          <select id="filterType" onchange="renderAll()" class="w-full bg-slate-950/80 border border-white/10 focus:border-marvelRed rounded-xl px-3 py-2.5 text-sm text-slate-200 outline-none cursor-pointer">
+            <option value="all">Semua Tipe</option>
+            <option value="Film">Film</option>
+            <option value="Series">Series</option>
+            <option value="Special">Special</option>
+            <option value="One-Shot">One-Shot</option>
+            <option value="Animasi">Animasi</option>
+          </select>
+        </div>
+
+        <!-- View Mode Toggle -->
+        <div class="md:col-span-1 flex items-center justify-end gap-1 bg-slate-950/80 p-1 rounded-xl border border-white/10">
+          <button id="btnViewGrid" onclick="setViewMode('grid')" title="Tampilan Grid Poster" class="flex-1 p-2 rounded-lg flex items-center justify-center transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
+          </button>
+          <button id="btnViewList" onclick="setViewMode('list')" title="Tampilan Timeline List" class="flex-1 p-2 rounded-lg flex items-center justify-center transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Result count & active filter info -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-1 border-t border-white/5">
+        <div id="resultSummary">Menampilkan 0 judul</div>
+        <div class="flex items-center gap-3">
+          <span class="hidden sm:inline text-slate-500">Tip: Drag &amp; drop kartu atau klik ▲/▼ untuk menukar urutan.</span>
+          <button id="clearFiltersBtn" onclick="clearFilters()" class="hidden text-marvelRed hover:text-red-400 font-semibold cursor-pointer">Reset Filter</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ITEMS CONTAINER (GRID OR LIST) -->
+    <section id="itemsContainer" class="min-h-[300px]">
+      <!-- Rendered dynamically by JavaScript -->
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: CREATE / EDIT ITEM ==================== -->
+  <div id="itemModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="glass-panel w-full max-w-2xl rounded-2xl border border-white/15 shadow-2xl overflow-hidden my-auto">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-white/[0.02]">
+        <h3 id="itemModalTitle" class="font-display text-2xl tracking-wide text-white">TAMBAH JUDUL BARU</h3>
+        <button onclick="closeItemModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="itemForm" onsubmit="saveItemForm(event)" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+        <input type="hidden" id="formItemId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <!-- Poster Live Preview Column -->
+          <div class="sm:col-span-1 flex flex-col items-center">
+            <label class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2 self-start">Preview Poster</label>
+            <div id="formPosterPreview" class="w-full aspect-[2/3] max-w-[160px] rounded-xl overflow-hidden border border-white/15 bg-slate-900 flex items-center justify-center relative">
+              <!-- Live preview injected by JS -->
+            </div>
+          </div>
+
+          <!-- Main Fields Column -->
+          <div class="sm:col-span-2 space-y-3">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Judul Film / Series *</label>
+              <input type="text" id="formTitle" required placeholder="Contoh: Avengers: Doomsday (2026)" class="w-full bg-slate-950 border border-white/15 focus:border-marvelRed rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Babak *</label>
+                <select id="formBabak" class="w-full bg-slate-950 border border-white/15 focus:border-marvelRed rounded-xl px-3 py-2 text-sm text-white outline-none">
+                  <option value="1">Babak 1 (Infinity Saga)</option>
+                  <option value="2">Babak 2 (Semesta Lain)</option>
+                  <option value="3">Babak 3 (Multiverse → Doomsday)</option>
+                  <option value="4">Babak 4 (Animasi Terkait)</option>
+                  <option value="5">Babak 5 (Road to Secret Wars)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Tipe *</label>
+                <select id="formType" class="w-full bg-slate-950 border border-white/15 focus:border-marvelRed rounded-xl px-3 py-2 text-sm text-white outline-none">
+                  <option value="Film">Film</option>
+                  <option value="Series">Series</option>
+                  <option value="Special">Special</option>
+                  <option value="One-Shot">One-Shot</option>
+                  <option value="Animasi">Animasi</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Universe</label>
+                <input type="text" id="formUniverse" placeholder="Earth-616 / Earth-10005" class="w-full bg-slate-950 border border-white/15 focus:border-marvelRed rounded-xl px-3 py-2 text-sm text-white outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Timeline Tahun *</label>
+                <input type="text" id="formTimeline" required placeholder="Contoh: Musim Semi 2016" class="w-full bg-slate-950 border border-white/15 focus:border-marvelRed rounded-xl px-3 py-2 text-sm text-white outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Sub-Babak / Franchise</label>
+              <input type="text" id="formSub" placeholder="Contoh: 1B. Fase 1 & Fury's Big Week" class="w-full bg-slate-950 border border-white/15 focus:border-marvelRed rounded-xl px-3 py-2 text-sm text-white outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Poster URL -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Link URL Poster (Opsional — tinggal paste URL gambar)</label>
+          <input type="url" id="formPosterUrl" oninput="updateFormPosterPreview()" placeholder="https://image.tmdb.org/t/p/w500/..." class="w-full bg-slate-950 border border-white/15 focus:border-quantumCyan rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
+        </div>
+
+        <!-- Reason -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Alasan Urutan &amp; Kaitan Cerita</label>
+          <textarea id="formReason" rows="3" placeholder="Jelaskan kenapa judul ini berada di urutan ini dan kaitannya ke film lain..." class="w-full bg-slate-950 border border-white/15 focus:border-marvelRed rounded-xl px-3.5 py-2 text-sm text-white outline-none resize-y"></textarea>
+        </div>
+
+        <!-- Order Position & Watched Status -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-white/10">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Posisi Urutan (#1 – #<span id="maxOrderHint">139</span>)</label>
+            <input type="number" id="formOrder" min="1" class="w-full bg-slate-950 border border-white/15 focus:border-tvaGold rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
+          </div>
+
+          <div class="flex items-end pb-1">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none bg-slate-950/80 border border-white/10 px-4 py-2 rounded-xl w-full">
+              <input type="checkbox" id="formWatched" class="w-4 h-4 accent-emerald-500 rounded cursor-pointer" />
+              <span class="text-sm font-medium text-slate-200">Tandai Sudah Ditonton</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-white/10">
+          <button type="button" onclick="closeItemModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-300 bg-white/5 hover:bg-white/10 transition cursor-pointer">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-marvelRed hover:bg-red-600 shadow-lg shadow-red-950/50 transition cursor-pointer">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MINI MODAL: QUICK POSTER URL ==================== -->
+  <div id="posterModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-panel w-full max-w-md rounded-2xl border border-white/15 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
+        <h3 class="font-display text-xl tracking-wide text-white">PASANG / GANTI LINK POSTER</h3>
+        <button onclick="closePosterModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form onsubmit="saveQuickPoster(event)" class="p-5 space-y-4">
+        <input type="hidden" id="posterModalItemId" />
+        <p id="posterModalItemTitle" class="text-sm font-semibold text-tvaGold truncate"></p>
+
+        <div class="flex justify-center">
+          <div id="quickPosterPreview" class="w-32 aspect-[2/3] rounded-xl overflow-hidden border border-white/15 bg-slate-900"></div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Paste URL Gambar (https://...)</label>
+          <input type="url" id="quickPosterInput" oninput="updateQuickPosterPreview()" placeholder="https://..." class="w-full bg-slate-950 border border-white/15 focus:border-quantumCyan rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
+          <p class="text-[11px] text-slate-500 mt-1">Kosongkan untuk kembali ke placeholder grafis Marvel.</p>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" onclick="clearQuickPosterInput()" class="text-xs text-red-400 hover:text-red-300 font-medium cursor-pointer">Hapus Foto</button>
+          <div class="flex gap-2">
+            <button type="button" onclick="closePosterModal()" class="px-3.5 py-2 rounded-xl text-xs font-medium text-slate-300 bg-white/5 hover:bg-white/10 cursor-pointer">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-quantumCyan hover:bg-cyan-500 text-slate-950 cursor-pointer">Simpan Poster</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRMATION (DELETE / RESET) ==================== -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-panel w-full max-w-sm rounded-2xl border border-white/15 shadow-2xl p-6 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-red-500/20 border border-red-500/40 flex items-center justify-center text-red-400 shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+        </div>
+        <h3 id="confirmModalTitle" class="font-heading text-lg font-bold text-white uppercase tracking-wide">Konfirmasi</h3>
+      </div>
+      <p id="confirmModalMessage" class="text-sm text-slate-300 leading-relaxed"></p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-300 bg-white/5 hover:bg-white/10 cursor-pointer">Batal</button>
+        <button id="confirmModalActionBtn" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-marvelRed hover:bg-red-600 cursor-pointer">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS & BABAK METADATA
+    // =========================================================================
+    const STORAGE_KEY = 'marvel_chronology_secret_wars_2027_v1';
+
+    const BABAK_META = {
+      1: {
+        short: 'Babak 1',
+        name: 'Earth-616: Infinity Saga',
+        badge: 'bg-red-500/20 text-red-300 border-red-500/40',
+        gradient: 'from-red-950 via-[#1a0d12] to-[#0d1018]',
+        accent: '#E62429',
+        pillBorder: 'border-red-500/40'
+      },
+      2: {
+        short: 'Babak 2',
+        name: 'Semesta Lain (Pre-Incursion)',
+        badge: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
+        gradient: 'from-cyan-950 via-[#0d1a24] to-[#0d1018]',
+        accent: '#06B6D4',
+        pillBorder: 'border-cyan-500/40'
+      },
+      3: {
+        short: 'Babak 3',
+        name: 'Multiverse Saga → Doomsday',
+        badge: 'bg-purple-500/20 text-purple-300 border-purple-500/40',
+        gradient: 'from-purple-950 via-[#181029] to-[#0d1018]',
+        accent: '#8B5CF6',
+        pillBorder: 'border-purple-500/40'
+      },
+      4: {
+        short: 'Babak 4',
+        name: 'Semesta Animasi Terkait',
+        badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+        gradient: 'from-emerald-950 via-[#0d1f1c] to-[#0d1018]',
+        accent: '#10B981',
+        pillBorder: 'border-emerald-500/40'
+      },
+      5: {
+        short: 'Babak 5',
+        name: 'Road to Secret Wars (2027)',
+        badge: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+        gradient: 'from-amber-950 via-[#241a0d] to-[#0d1018]',
+        accent: '#F59E0B',
+        pillBorder: 'border-amber-500/40'
+      }
+    };
+
+    // =========================================================================
+    // 2. COMPLETE 138 DEFAULT CHRONOLOGICAL DATASET
+    // Tuple format: [babak, sub, universe, title, type, timeline, reason]
+    // =========================================================================
+    const RAW_DEFAULT_DATA = [
+      // BABAK 1A
+      [1, "1A. Era Kuno hingga Perang Dingin", "Earth-616", "Eyes of Wakanda (2025)", "Animasi", "1260 SM – 1896 M", "Titik paling awal di timeline MCU. Agen rahasia Wakanda (Hatut Zeraze) melacak artefak Vibranium yang tersebar di dunia jauh sebelum era modern."],
+      [1, "1A. Era Kuno hingga Perang Dingin", "Earth-616", "Captain America: The First Avenger (2011)", "Film", "1943–1945", "Awal mula Super Soldier, Tesseract (Space Stone), HYDRA, serta kisah cinta Steve Rogers & Peggy Carter yang kelak memicu konflik besar di Avengers: Doomsday."],
+      [1, "1A. Era Kuno hingga Perang Dingin", "Earth-616", "Marvel One-Shot: Agent Carter & Serial Agent Carter S1–S2 (2013–2016)", "Series", "1946–1947", "Menyambung nasib Peggy Carter pasca-hilangnya Steve Rogers, lahirnya S.H.I.E.L.D. bersama Howard Stark, dan latar belakang Edwin Jarvis."],
+      [1, "1A. Era Kuno hingga Perang Dingin", "Earth-616", "Captain Marvel (2019)", "Film", "1995", "Asal-usul Nick Fury kehilangan matanya, invasi Skrull, alasan Fury membentuk Avengers Initiative, dan keberadaan Tesseract di bumi. (Lewati mid-credit sampai setelah Infinity War)."],
+
+      // BABAK 1B
+      [1, "1B. Fase 1 & Fury's Big Week", "Earth-616", "Iron Man (2008)", "Film", "2008", "Tony Stark mengumumkan dirinya sebagai Iron Man, memicu Nick Fury mendatangi Tony untuk proyek Avengers."],
+      [1, "1B. Fase 1 & Fury's Big Week", "Earth-616", "Iron Man 2 (2010)", "Film", "Musim Semi 2010", "Bagian dari Fury's Big Week. Agen Coulson pamit ke New Mexico (lanjut ke Thor) dan di layar belakang tampil berita amukan Hulk."],
+      [1, "1B. Fase 1 & Fury's Big Week", "Earth-616", "The Incredible Hulk (2008)", "Film", "Musim Semi 2010", "Terjadi paralel di Fury's Big Week. Pertarungan Bruce Banner vs Abomination yang tampil di berita saat Iron Man 2."],
+      [1, "1B. Fase 1 & Fury's Big Week", "Earth-616", "One-Shot: A Funny Thing Happened on the Way to Thor's Hammer (2011)", "One-Shot", "Musim Semi 2010", "Perjalanan Agen Coulson menuju New Mexico tepat di antara Iron Man 2 dan Thor."],
+      [1, "1B. Fase 1 & Fury's Big Week", "Earth-616", "Thor (2011)", "Film", "Musim Semi 2010", "Debut Thor, Loki, dan Asgard di Fury's Big Week tepat saat Coulson tiba di kawah Mjolnir."],
+      [1, "1B. Fase 1 & Fury's Big Week", "Earth-616", "One-Shot: The Consultant (2011)", "One-Shot", "Musim Semi 2010", "Menjelaskan alasan Tony Stark menemui Jenderal Ross di akhir The Incredible Hulk."],
+      [1, "1B. Fase 1 & Fury's Big Week", "Earth-616", "The Avengers (2012)", "Film", "Musim Semi 2012", "Semua pahlawan Fase 1 berkumpul melawan Loki dan pasukan Chitauri di Battle of New York."],
+      [1, "1B. Fase 1 & Fury's Big Week", "Earth-616", "One-Shot: Item 47 (2012)", "One-Shot", "Musim Semi 2012", "Membahas senjata Chitauri yang tertinggal di New York, menandai awal dampak kehancuran yang melahirkan Daredevil & Spider-Man: Homecoming."],
+
+      // BABAK 1C
+      [1, "1C. Fase 2, Runtuhnya S.H.I.E.L.D., & Awal Defenders", "Earth-616", "Agents of S.H.I.E.L.D. Season 1 (Ep 1–7) (2013)", "Series", "2013", "Kebangkitan misterius Phil Coulson pasca-The Avengers dan misi tim barunya menangani kasus pasca-Battle of New York."],
+      [1, "1C. Fase 2, Runtuhnya S.H.I.E.L.D., & Awal Defenders", "Earth-616", "Thor: The Dark World (2013)", "Film", "Musim Gugur 2013", "Memperkenalkan Aether (Reality Stone) dan pertempuran besar di Greenwich, London."],
+      [1, "1C. Fase 2, Runtuhnya S.H.I.E.L.D., & Awal Defenders", "Earth-616", "Agents of S.H.I.E.L.D. Season 1 (Ep 8–16) (2013–2014)", "Series", "Akhir 2013 – Awal 2014", "Episode 8 (\"The Well\") langsung dimulai dengan tim Coulson membersihkan puing pertempuran Thor: The Dark World di London."],
+      [1, "1C. Fase 2, Runtuhnya S.H.I.E.L.D., & Awal Defenders", "Earth-616", "Iron Man 3 (2013)", "Film", "Desember 2013", "Trauma (PTSD) Tony Stark pasca-The Avengers dan kemunculan Trevor Slattery (\"Mandarin palsu\")."],
+      [1, "1C. Fase 2, Runtuhnya S.H.I.E.L.D., & Awal Defenders", "Earth-616", "One-Shot: All Hail the King (2014)", "One-Shot", "Awal 2014", "Menjembatani fakta bahwa organisasi Ten Rings asli itu ada (nyambung ke Shang-Chi)."],
+      [1, "1C. Fase 2, Runtuhnya S.H.I.E.L.D., & Awal Defenders", "Earth-616", "Captain America: The Winter Soldier (2014)", "Film", "Musim Semi 2014", "Terbongkarnya infiltrasi HYDRA di dalam S.H.I.E.L.D., kembalinya Bucky Barnes, dan hancurnya S.H.I.E.L.D. secara publik."],
+      [1, "1C. Fase 2, Runtuhnya S.H.I.E.L.D., & Awal Defenders", "Earth-616", "Agents of S.H.I.E.L.D. Season 1 (Ep 17–22) (2014)", "Series", "Musim Semi 2014", "Episode 17 (\"Turn, Turn, Turn\") terjadi serentak dengan Winter Soldier—tim Coulson dikhianati agen HYDRA dari dalam."],
+      [1, "1C. Fase 2, Runtuhnya S.H.I.E.L.D., & Awal Defenders", "Earth-616", "Guardians of the Galaxy (2014)", "Film", "Musim Panas 2014", "Berlatar luar angkasa, memperkenalkan Power Stone, Thanos, Gamora, Nebula, dan tim Guardians."],
+      [1, "1C. Fase 2, Runtuhnya S.H.I.E.L.D., & Awal Defenders", "Earth-616", "I Am Groot (Ep 1) (2022)", "Special", "Musim Panas 2014", "Cerita pendek Baby Groot tepat setelah Guardians of the Galaxy Vol. 1."],
+      [1, "1C. Fase 2, Runtuhnya S.H.I.E.L.D., & Awal Defenders", "Earth-616", "Guardians of the Galaxy Vol. 2 (2017)", "Film", "Musim Gugur 2014", "Hanya berselang beberapa bulan dari Vol. 1 saat Groot masih bayi; memperdalam konflik keluarga Quill, Gamora, dan Nebula."],
+      [1, "1C. Fase 2, Runtuhnya S.H.I.E.L.D., & Awal Defenders", "Earth-616", "I Am Groot S1–S2 (Ep Sisanya) (2022–2023)", "Special", "Musim Gugur 2014", "Petualangan singkat Baby Groot setelah kejadian Vol. 2."],
+      [1, "1C. Fase 2, Runtuhnya S.H.I.E.L.D., & Awal Defenders", "Earth-616", "Daredevil Season 1 (2015)", "Series", "Akhir 2014 – Awal 2015", "Dampak \"The Incident\" (The Avengers) dimanfaatkan Wilson Fisk (Kingpin) untuk menguasai bisnis konstruksi dan kriminal Hell's Kitchen."],
+      [1, "1C. Fase 2, Runtuhnya S.H.I.E.L.D., & Awal Defenders", "Earth-616", "Agents of S.H.I.E.L.D. Season 2 (Ep 1–19) (2014–2015)", "Series", "2014 – Musim Semi 2015", "Coulson membangun ulang S.H.I.E.L.D. secara rahasia. Di akhir Ep 19, Coulson menemukan markas Baron Strucker & tongkat Loki lalu mengirim infonya ke Maria Hill (pembuka Age of Ultron)."],
+      [1, "1C. Fase 2, Runtuhnya S.H.I.E.L.D., & Awal Defenders", "Earth-616", "Jessica Jones Season 1 (2015)", "Series", "Awal 2015", "Memperkenalkan detektif berkekuatan super Jessica Jones, villain Kilgrave, serta kemunculan perdana Luke Cage."],
+      [1, "1C. Fase 2, Runtuhnya S.H.I.E.L.D., & Awal Defenders", "Earth-616", "Avengers: Age of Ultron (2015)", "Film", "Musim Semi 2015", "Kelahiran Vision (Mind Stone), Wanda Maximoff, kehancuran Sokovia (pemicu Civil War), dan perginya Hulk ke luar angkasa (lanjut ke Ragnarok)."],
+      [1, "1C. Fase 2, Runtuhnya S.H.I.E.L.D., & Awal Defenders", "Earth-616", "Agents of S.H.I.E.L.D. Season 2 (Ep 20–22) (2015)", "Series", "Musim Semi 2015", "Menjelaskan proyek \"Theta Protocol\": bagaimana Coulson diam-diam memperbaiki Helicarrier yang dipakai Nick Fury menyelamatkan warga Sokovia di Age of Ultron."],
+      [1, "1C. Fase 2, Runtuhnya S.H.I.E.L.D., & Awal Defenders", "Earth-616", "Ant-Man (2015)", "Film", "Musim Panas 2015", "Memperkenalkan Scott Lang, Quantum Realm (kunci time travel Endgame), dan pertemuannya dengan Sam Wilson yang membuatnya direkrut di Civil War."],
+
+      // BABAK 1D
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Daredevil Season 2 (2016)", "Series", "Musim Gugur 2015", "Debut Frank Castle (The Punisher) dan organisasi ninja misterius The Hand bersama Elektra."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Luke Cage Season 1 (2016)", "Series", "Akhir 2015", "Melanjutkan kisah Luke pasca-Jessica Jones S1 di Harlem; perawat Claire Temple jadi penghubung para hero jalanan."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Agents of S.H.I.E.L.D. Season 3 (Ep 1–19) (2015–2016)", "Series", "Akhir 2015 – Awal 2016", "Melanjutkan wabah Inhumans dari S2 dan ancaman HYDRA kuno (Hive)."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Iron Fist Season 1 (2017)", "Series", "Awal 2016", "Danny Rand pulang ke New York dan langsung berhadapan dengan faksi The Hand dari Daredevil S2."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "The Defenders (2017)", "Series", "Awal 2016", "Puncak crossover 4 hero street (Daredevil, Jessica Jones, Luke Cage, Iron Fist) melawan The Hand. Matt Murdock dianggap tewas (lanjut ke Daredevil S3)."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Captain America: Civil War (2016)", "Film", "Musim Semi 2016", "Buntut kehancuran Sokovia melahirkan Sokovia Accords, memecah Steve & Tony, serta debut Black Panther & Spider-Man (Tom Holland)."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Agents of S.H.I.E.L.D. Season 3 (Ep 20–22) (2016)", "Series", "Musim Semi 2016", "Langsung membahas pemberlakuan Sokovia Accords dan kematian Peggy Carter dari Civil War."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Black Widow (2021)", "Film", "Musim Semi–Panas 2016", "Terjadi langsung pasca-Civil War saat Natasha jadi buronan. Debut Yelena Belova, Red Guardian, dan Taskmaster (fondasi Thunderbolts* & Doomsday). (Lewati post-credit sampai pasca-Endgame)."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Black Panther (2018)", "Film", "Musim Panas 2016", "Satu minggu setelah kematian Raja T'Chaka di Civil War. Membuka Wakanda ke dunia luar (lokasi perang besar Infinity War)."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Spider-Man: Homecoming (2017)", "Film", "Musim Gugur 2016", "Beberapa bulan pasca-Civil War. Villain-nya (Vulture) kelak terlempar ke semesta Sony di Morbius."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "The Punisher Season 1 (2017)", "Series", "Musim Gugur 2016", "Melanjutkan buruan Frank Castle pasca-Daredevil S2 membongkar konspirasi pembunuhan keluarganya."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Doctor Strange (2016)", "Film", "Akhir 2016 – Awal 2017", "Memperkenalkan dunia sihir, Time Stone, dan konsep Multiverse. Mid-credit-nya langsung menyambung ke Thor: Ragnarok."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Agents of S.H.I.E.L.D. Season 4 + Slingshot (2016–2017)", "Series", "Awal 2017", "Memperkenalkan Ghost Rider (Robbie Reyes) dan kitab Darkhold versi awal sebelum muncul di WandaVision."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Cloak & Dagger Season 1 (2018)", "Series", "2017", "Berlatar New Orleans dengan referensi Roxxon dan karakter Detektif O'Reilly dari Luke Cage."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Inhumans (2017)", "Series", "2017", "Berlatar pasca-wabah Terrigen di Agents of S.H.I.E.L.D. Aktor Black Bolt kelak kembali sebagai varian Earth-838 di Multiverse of Madness."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Jessica Jones Season 2 (2018)", "Series", "Musim Semi 2017", "Kelanjutan Jessica pasca-The Defenders menyelidiki asal-usul kekuatannya."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Luke Cage Season 2 (2018)", "Series", "Musim Panas 2017", "Kelanjutan Luke di Harlem pasca-The Defenders dengan penampilan tamu Danny Rand."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Iron Fist Season 2 (2018)", "Series", "Musim Gugur 2017", "Kelanjutan Danny Rand menjaga New York pasca-kabar tewasnya Matt Murdock di The Defenders."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Daredevil Season 3 (2018)", "Series", "Akhir 2017", "Kebangkitan fisik & mental Matt Murdock pasca-The Defenders, kebebasan Kingpin, dan asal-usul Bullseye (wajib tonton untuk Daredevil: Born Again)."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Cloak & Dagger Season 2 (2019)", "Series", "Akhir 2017", "Melanjutkan Tandy & Tyrone sebelum perjalanan mereka crossover ke Runaways S3."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Runaways Season 1 & 2 (2017–2018)", "Series", "Akhir 2017 – Awal 2018", "Berlatar di Los Angeles tentang sekelompok remaja dengan orang tua organisasi kriminal Pride."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "The Punisher Season 2 (2019)", "Series", "Awal 2018", "Babak lanjutan Frank Castle melawan Jigsaw sebelum era The Snap."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Jessica Jones Season 3 (2019)", "Series", "Awal 2018", "Penutup era serial jalanan Netflix sebelum The Snap (ada cameo Luke Cage)."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Thor: Ragnarok (2017)", "Film", "Akhir 2017", "Menjelaskan nasib Hulk pasca-Age of Ultron, kehancuran Asgard, dan post-credit-nya disambung detik demi detik oleh pembukaan Infinity War."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Ant-Man and the Wasp (2018)", "Film", "Musim Semi 2018", "Paralel dengan Infinity War. Post-credit saat Scott terjebak di Quantum Realm tepat saat jentikan Thanos jadi kunci time travel Endgame."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Agents of S.H.I.E.L.D. Season 5 (Ep 1–18) (2017–2018)", "Series", "2017–2018", "Tim Coulson terlempar ke masa depan distopia lalu kembali ke 2018 untuk mencegah kehancuran Bumi."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Avengers: Infinity War (2018)", "Film", "Musim Semi 2018", "Puncak pengumpulan 6 Infinity Stones oleh Thanos. (Tonton mid-credit Captain Marvel & Ant-Man and the Wasp sekarang)."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Agents of S.H.I.E.L.D. Season 5 (Ep 19–22) (2018)", "Series", "Musim Semi 2018", "Secara eksplisit menyebut serangan kapal alien di New York dan ancaman Thanos dari Infinity War."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Agents of S.H.I.E.L.D. Season 6 & 7 (2019–2020)", "Series", "Jeda 5 Tahun / Branched Timeline", "Akibat time travel di akhir S5, tim resmi masuk cabang timeline tanpa The Snap (dan memakai Quantum Realm di S7)."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Runaways Season 3 (2019)", "Series", "Jeda 5 Tahun / Branched Timeline", "Menutup kisah Runaways bersama crossover Cloak & Dagger dan kitab Darkhold."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Helstrom (2020)", "Series", "2020 (Standalone Horor)", "Serial horor Marvel Television yang berdiri terpisah di sudut supernatural."],
+      [1, "1D. Perang Jalanan (Defenders), Perpecahan Avengers, & Menuju Infinity War", "Earth-616", "Avengers: Endgame (2019)", "Film", "2018 → Musim Gugur 2023", "Penutup Infinity Saga. Dua pemicu utama Multiverse Saga: varian Loki 2012 kabur (memicu serial Loki) & Steve Rogers tinggal bersama Peggy Carter di masa lalu (memicu tragedi Avengers: Doomsday)."],
+
+      // BABAK 2A
+      [2, "2A. Spider-Man Tobey Maguire", "Earth-96283", "Spider-Man (2002)", "Film", "2002 (Earth-96283)", "Awal perjalanan Peter Parker (Tobey Maguire) & Green Goblin yang kelak ditarik ke Earth-616 di No Way Home."],
+      [2, "2A. Spider-Man Tobey Maguire", "Earth-96283", "Spider-Man 2 (2004)", "Film", "2004 (Earth-96283)", "Pertarungan melawan Doc Ock (diculik ke MCU di No Way Home)."],
+      [2, "2A. Spider-Man Tobey Maguire", "Earth-96283", "Spider-Man 3 (2007)", "Film", "2005–2007 (Earth-96283)", "Penutup trilogi Tobey bersama Sandman. Tobey & semestanya kelak berperan penting saat Incursion di Avengers: Doomsday."],
+
+      // BABAK 2B
+      [2, "2B. Spider-Man Andrew Garfield", "Earth-120703", "The Amazing Spider-Man (2012)", "Film", "2012 (Earth-120703)", "Debut Peter Parker (Andrew Garfield) melawan Lizard (keduanya masuk No Way Home)."],
+      [2, "2B. Spider-Man Andrew Garfield", "Earth-120703", "The Amazing Spider-Man 2 (2014)", "Film", "2014 (Earth-120703)", "Melawan Electro serta tragedi gagalnya menyelamatkan Gwen Stacy—mendapat penebusan emosional di Spider-Man: No Way Home."],
+
+      // BABAK 2C
+      [2, "2C. Semesta Sony / Venom Eddie Brock", "Earth-688", "Venom (2018)", "Film", "2018 (Earth-688)", "Asal-usul jurnalis Eddie Brock (Tom Hardy) menyatu dengan symbiote Venom."],
+      [2, "2C. Semesta Sony / Venom Eddie Brock", "Earth-688", "Venom: Let There Be Carnage (2021)", "Film", "2020–2021 (Earth-688)", "Konflik melawan Carnage. Titik krusial: di post-credit, Eddie & Venom tersedot ke Earth-616 dan melihat berita identitas Peter Parker di TV (nyambung ke No Way Home)."],
+      [2, "2C. Semesta Sony / Venom Eddie Brock", "Earth-688", "Morbius (2022)", "Film", "Pasca-No Way Home (Earth-688)", "Tonton setelah No Way Home: post-credit-nya menampilkan Adrian Toomes/Vulture dari Earth-616 terlempar ke Earth-688."],
+      [2, "2C. Semesta Sony / Venom Eddie Brock", "Earth-688", "Venom: The Last Dance (2024)", "Film", "Pasca-No Way Home (Earth-688)", "Tonton setelah No Way Home: dimulai tepat setelah Eddie dipulangkan dari bar Meksiko (meninggalkan potongan symbiote di Earth-616), mengenalkan Knull, dan menutup trilogi Eddie."],
+
+      // BABAK 2D
+      [2, "2D. Semesta X-Men & Fox Legacy", "Earth-10005 & The Void", "X-Men: First Class (2011)", "Film", "1944 & 1962 (Timeline Asli)", "Awal persahabatan & perpecahan Charles Xavier muda dan Magneto serta lahirnya tim X-Men pertama."],
+      [2, "2D. Semesta X-Men & Fox Legacy", "Earth-10005 & The Void", "X-Men Origins: Wolverine (2009)", "Film", "1845 & 1979 (Timeline Asli)", "Asal-usul kerangka Adamantium Logan (dan versi \"salah\" Deadpool yang diejek di Deadpool 2)."],
+      [2, "2D. Semesta X-Men & Fox Legacy", "Earth-10005 & The Void", "X-Men (2000)", "Film", "Awal 2000-an (Timeline Asli)", "Debut jajaran ikonik X-Men Fox (Cyclops, Xavier, Magneto, Mystique) yang aktor-aktornya kembali di Avengers: Doomsday."],
+      [2, "2D. Semesta X-Men & Fox Legacy", "Earth-10005 & The Void", "X2: X-Men United (2003)", "Film", "Awal 2000-an (Timeline Asli)", "Memperkenalkan Nightcrawler (Alan Cumming) dan memperdalam sejarah Weapon X Logan."],
+      [2, "2D. Semesta X-Men & Fox Legacy", "Earth-10005 & The Void", "X-Men: The Last Stand (2006)", "Film", "Pertengahan 2000-an (Timeline Asli)", "Memperkenalkan Beast (Kelsey Grammer) yang kelak kembali di The Marvels & Avengers: Doomsday."],
+      [2, "2D. Semesta X-Men & Fox Legacy", "Earth-10005 & The Void", "The Wolverine (2013)", "Film", "2013 (Timeline Asli)", "Logan depresi pergi ke Jepang; post-credit di bandara (Xavier & Magneto soal Sentinel) langsung menyambung ke Days of Future Past."],
+      [2, "2D. Semesta X-Men & Fox Legacy", "Earth-10005 & The Void", "X-Men: Days of Future Past (2014)", "Film", "2023 → Reset 1973", "Titik Reset Timeline! Logan kembali ke 1973 mencegah pembunuhan pencipta Sentinel, menghapus timeline lama dan melahirkan Earth-10005 baru."],
+      [2, "2D. Semesta X-Men & Fox Legacy", "Earth-10005 & The Void", "X-Men: Apocalypse (2016)", "Film", "1983 (Earth-10005 Baru)", "Kelanjutan X-Men muda pasca-reset 1973 melawan mutan pertama Apocalypse."],
+      [2, "2D. Semesta X-Men & Fox Legacy", "Earth-10005 & The Void", "X-Men: Dark Phoenix (2019)", "Film", "1992 (Earth-10005 Baru)", "Babak akhir era X-Men muda saat Jean Grey dikuasai Phoenix Force."],
+      [2, "2D. Semesta X-Men & Fox Legacy", "Earth-10005 & The Void", "Deadpool (2016)", "Film", "2016 (Earth-10005 Baru)", "Wade Wilson menjadi Deadpool di Earth-10005, berinteraksi dengan Colossus & Negasonic dari X-Mansion."],
+      [2, "2D. Semesta X-Men & Fox Legacy", "Earth-10005 & The Void", "Deadpool 2 (2018)", "Film", "2018 (Earth-10005 Baru)", "Memperkenalkan Cable & perangkat time travel-nya yang dipakai Wade di post-credit—menarik perhatian TVA di Deadpool & Wolverine."],
+      [2, "2D. Semesta X-Men & Fox Legacy", "Earth-10005 & The Void", "The New Mutants (2020)", "Film", "~2020 (Earth-10005 Baru)", "Kisah sampingan mutan remaja di fasilitas Essex Corp (terkait proyek kloning yang jadi latar Logan)."],
+      [2, "2D. Semesta X-Men & Fox Legacy", "Earth-10005 & The Void", "Logan (2017)", "Film", "2029 (Earth-10005 Baru)", "Sangat krusial: kematian Wolverine di sini ditetapkan sebagai kematian Anchor Being Earth-10005 yang memicu seluruh plot Deadpool & Wolverine."],
+      [2, "2D. Semesta X-Men & Fox Legacy", "Earth-10005 & The Void", "Blade (1998)", "Film", "1998 (Legacy - The Void)", "Asal-usul Wesley Snipes sebagai Blade yang resmi kembali di The Void pada Deadpool & Wolverine."],
+      [2, "2D. Semesta X-Men & Fox Legacy", "Earth-10005 & The Void", "Blade II (2002)", "Film", "2002 (Legacy - The Void)", "Kelanjutan petualangan pemburu vampir Blade versi Wesley Snipes."],
+      [2, "2D. Semesta X-Men & Fox Legacy", "Earth-10005 & The Void", "Blade: Trinity (2004)", "Film", "2004 (Legacy - The Void)", "Penutup trilogi Blade (juga menampilkan Ryan Reynolds muda sebagai Hannibal King)."],
+      [2, "2D. Semesta X-Men & Fox Legacy", "Earth-10005 & The Void", "Daredevil (2003)", "Film", "2003 (Fox Legacy - The Void)", "Memperkenalkan Jennifer Garner sebagai Elektra yang kelak muncul di The Void."],
+      [2, "2D. Semesta X-Men & Fox Legacy", "Earth-10005 & The Void", "Elektra (2005)", "Film", "2005 (Fox Legacy - The Void)", "Film solo Jennifer Garner sebagai Elektra sebelum ia bergabung di Resistance The Void pada Deadpool & Wolverine."],
+      [2, "2D. Semesta X-Men & Fox Legacy", "Earth-10005 & The Void", "Fantastic Four (2005)", "Film", "2005 (Fox Legacy - The Void)", "Memperkenalkan Chris Evans sebagai Johnny Storm versi Fox yang kembali di Deadpool & Wolverine."],
+      [2, "2D. Semesta X-Men & Fox Legacy", "Earth-10005 & The Void", "Fantastic Four: Rise of the Silver Surfer (2007)", "Film", "2007 (Fox Legacy - The Void)", "Sekuel Fantastic Four Fox dan versi Silver Surfer era 2000-an."],
+
+      // BABAK 3A
+      [3, "3A. Pasca-Endgame & Pecahnya Multiverse", "Earth-616 / TVA", "Loki Season 1 (2021)", "Series", "Di Luar Waktu (Cabang 2012)", "Memperkenalkan TVA & He Who Remains; kematian He Who Remains memecah Sacred Timeline menjadi Multiverse tak terbatas."],
+      [3, "3A. Pasca-Endgame & Pecahnya Multiverse", "Earth-616 / TVA", "What If...? Season 1–3 (2021–2024)", "Series", "Cabang Multiverse", "Eksplorasi cabang-cabang Multiverse akibat pecahnya Sacred Timeline di Loki S1."],
+      [3, "3A. Pasca-Endgame & Pecahnya Multiverse", "Earth-616 / TVA", "Marvel Zombies Season 1 (2025)", "Animasi", "Cabang Multiverse (+5 Thn What If S1)", "Berlatar 5 tahun setelah episode zombie di What If...? S1."],
+      [3, "3A. Pasca-Endgame & Pecahnya Multiverse", "Earth-616 / TVA", "Loki Season 2 (2023)", "Series", "Di Luar Ruang & Waktu", "Wajib tonton sebelum Deadpool & Wolverine & Doomsday! Loki menjadi \"God of Stories\" pemegang pohon Multiverse Yggdrasil yang kelak diserang Doctor Doom."],
+      [3, "3A. Pasca-Endgame & Pecahnya Multiverse", "Earth-616 / TVA", "WandaVision (2021)", "Series", "November 2023", "3 minggu pasca-Endgame. Kebangkitan Scarlet Witch, Agatha Harkness, White Vision (lanjut ke VisionQuest), Monica Rambeau (lanjut ke The Marvels), & Darkhold."],
+      [3, "3A. Pasca-Endgame & Pecahnya Multiverse", "Earth-616 / TVA", "Shang-Chi and the Legend of the Ten Rings (2021)", "Film", "Musim Semi 2024", "Debut Shang-Chi & artefak Ten Rings yang memancarkan sinyal misterius (Shang-Chi masuk skuad Doomsday)."],
+      [3, "3A. Pasca-Endgame & Pecahnya Multiverse", "Earth-616 / TVA", "The Falcon and the Winter Soldier (2021)", "Series", "Musim Semi – Panas 2024", "Sam Wilson resmi jadi Captain America; debut John Walker, Joaquin Torres (Falcon), & Valentina (pembentuk Thunderbolts*)."],
+      [3, "3A. Pasca-Endgame & Pecahnya Multiverse", "Earth-616 / TVA", "Spider-Man: Far From Home (2019)", "Film", "Musim Panas 2024", "Peter berduka atas Tony Stark; Mysterio membongkar identitas Spider-Man (disambung detik itu juga oleh No Way Home)."],
+      [3, "3A. Pasca-Endgame & Pecahnya Multiverse", "Earth-616 / TVA", "Eternals (2021)", "Film", "Musim Gugur 2024", "Kemunculan raksasa Celestial Tiamut membeku di samudra—sumber logam Adamantium yang diperebutkan di Brave New World."],
+      [3, "3A. Pasca-Endgame & Pecahnya Multiverse", "Earth-616 / TVA", "Spider-Man: No Way Home (2021)", "Film", "Musim Gugur – Akhir 2024", "Mantra Doctor Strange menarik Tobey, Andrew, villain mereka, & Venom. Cameo Matt Murdock; berakhir seluruh dunia lupa siapa Peter Parker (fondasi Brand New Day)."],
+      [3, "3A. Pasca-Endgame & Pecahnya Multiverse", "Earth-616 / TVA", "Doctor Strange in the Multiverse of Madness (2022)", "Film", "Akhir 2024", "Melanjutkan obsesi Wanda dari WandaVision & kekacauan No Way Home. Memperkenalkan konsep Incursion—konflik utama Avengers: Doomsday."],
+      [3, "3A. Pasca-Endgame & Pecahnya Multiverse", "Earth-616 / TVA", "Hawkeye (2021)", "Series", "Desember 2024", "Debut Kate Bishop (muncul di Doomsday), Echo, kelanjutan Yelena dari post-credit Black Widow, & kembalinya Kingpin ke MCU utama."],
+
+      // BABAK 3B
+      [3, "3B. Ekspansi Karakter Baru & Jalan Menuju Incursion", "Earth-616 / Earth-10005", "Moon Knight (2022)", "Series", "Musim Semi 2025", "Memperkenalkan Marc Spector/Steven Grant di sisi mitologi Mesir MCU."],
+      [3, "3B. Ekspansi Karakter Baru & Jalan Menuju Incursion", "Earth-616 / Earth-10005", "Black Panther: Wakanda Forever (2022)", "Film", "Musim Panas 2025", "Shuri jadi Black Panther baru; debut Namor & Talokan (turun di Doomsday) serta Riri Williams (lanjut ke Ironheart)."],
+      [3, "3B. Ekspansi Karakter Baru & Jalan Menuju Incursion", "Earth-616 / Earth-10005", "Echo (2024)", "Series", "Musim Panas 2025", "Melanjutkan Maya Lopez & Kingpin pasca-Hawkeye, pertarungan lawan Daredevil, & post-credit Kingpin mencalonkan diri jadi Wali Kota NY (lanjut ke Born Again)."],
+      [3, "3B. Ekspansi Karakter Baru & Jalan Menuju Incursion", "Earth-616 / Earth-10005", "She-Hulk: Attorney at Law (2022)", "Series", "2025", "Debut She-Hulk, Skaar (anak Hulk), serta duet kembalinya Daredevil di MCU utama."],
+      [3, "3B. Ekspansi Karakter Baru & Jalan Menuju Incursion", "Earth-616 / Earth-10005", "Ms. Marvel (2022)", "Series", "Musim Gugur 2025", "Debut Kamala Khan (gen mutan pertama di Earth-616) & Quantum Band yang menukarnya dengan Captain Marvel (langsung nyambung ke The Marvels)."],
+      [3, "3B. Ekspansi Karakter Baru & Jalan Menuju Incursion", "Earth-616 / Earth-10005", "Thor: Love and Thunder (2022)", "Film", "Musim Gugur 2025", "Thor mengadopsi putri Gorr bernama Love (kembali bersama Thor di Avengers: Doomsday)."],
+      [3, "3B. Ekspansi Karakter Baru & Jalan Menuju Incursion", "Earth-616 / Earth-10005", "Ironheart (2025)", "Series", "2025", "Kelanjutan Riri Williams pulang ke Chicago pasca-Wakanda Forever mempertemukan teknologi dengan sihir (The Hood)."],
+      [3, "3B. Ekspansi Karakter Baru & Jalan Menuju Incursion", "Earth-616 / Earth-10005", "Werewolf by Night (2022)", "Special", "Akhir 2025", "Membuka sudut monster & supernatural MCU bersama Man-Thing dan Elsa Bloodstone."],
+      [3, "3B. Ekspansi Karakter Baru & Jalan Menuju Incursion", "Earth-616 / Earth-10005", "The Guardians of the Galaxy Holiday Special (2022)", "Special", "Akhir 2025", "Mengungkap Mantis saudara Star-Lord & Guardians bermarkas di Knowhere (persiapan GotG Vol. 3)."],
+      [3, "3B. Ekspansi Karakter Baru & Jalan Menuju Incursion", "Earth-616 / Earth-10005", "Ant-Man and the Wasp: Quantumania (2023)", "Film", "Awal 2026", "Scott Lang dan putrinya Cassie Lang (keduanya tampil di Doomsday) berhadapan dengan Kang di Quantum Realm."],
+      [3, "3B. Ekspansi Karakter Baru & Jalan Menuju Incursion", "Earth-616 / Earth-10005", "Guardians of the Galaxy Vol. 3 (2023)", "Film", "2026", "Penutup tim Guardians asli; Star-Lord pulang ke Bumi, sementara Rocket memimpin tim Guardians baru."],
+      [3, "3B. Ekspansi Karakter Baru & Jalan Menuju Incursion", "Earth-616 / Earth-10005", "Secret Invasion (2023)", "Series", "2026", "Kondisi Nick Fury pasca-Endgame sebelum kembali ke stasiun luar angkasa S.A.B.E.R. di The Marvels."],
+      [3, "3B. Ekspansi Karakter Baru & Jalan Menuju Incursion", "Earth-616 / Earth-10005", "The Marvels (2023)", "Film", "2026", "Jembatan krusial menuju Doomsday! Kamala mulai merekrut Kate Bishop, dan di akhir film Monica Rambeau terjebak di Earth-10005 (X-Mansion bersama Beast!)."],
+      [3, "3B. Ekspansi Karakter Baru & Jalan Menuju Incursion", "Earth-616 / Earth-10005", "Deadpool & Wolverine (2024)", "Film", "2026 (2024 Earth-10005)", "Menyatukan Earth-10005 secara resmi dengan TVA dari Loki, debut Gambit (Channing Tatum, masuk Doomsday), dan membawa Wolverine ke semesta Deadpool."],
+      [3, "3B. Ekspansi Karakter Baru & Jalan Menuju Incursion", "Earth-616 / Earth-10005", "Agatha All Along (2024)", "Series", "Akhir 2026", "3 tahun pasca-WandaVision. Debut Billy Maximoff (Wiccan) memulai misi mencari saudara kembarnya Tommy—jembatan langsung ke VisionQuest."],
+
+      // BABAK 3C
+      [3, "3C. Fase 5 Akhir & Fase 6 — Pemanasan Menuju Doomsday", "Earth-616 / Earth-828", "Captain America: Brave New World (2025)", "Film", "Awal 2027", "Sam Wilson memimpin sebagai Captain America melawan Red Hulk & perebutan Adamantium Pulau Tiamut, lalu mulai membentuk ulang Avengers."],
+      [3, "3C. Fase 5 Akhir & Fase 6 — Pemanasan Menuju Doomsday", "Earth-616 / Earth-828", "Daredevil: Born Again Season 1 (2025)", "Series", "2027", "Kelanjutan era Defenders & Echo. Wilson Fisk resmi jadi Wali Kota New York menindak vigilante; Matt Murdock, Kingpin, & Punisher kembali bersitegang."],
+      [3, "3C. Fase 5 Akhir & Fase 6 — Pemanasan Menuju Doomsday", "Earth-616 / Earth-828", "Thunderbolts* (2025)", "Film", "2027", "Wajib tonton sebelum Doomsday! Yelena, Bucky, Red Guardian, U.S. Agent, Ghost, & Bob Reynolds/Sentry dipersatukan dan membentuk The New Avengers."],
+      [3, "3C. Fase 5 Akhir & Fase 6 — Pemanasan Menuju Doomsday", "Earth-616 / Earth-828", "Wonder Man (Januari 2026)", "Series", "2027", "Serial Marvel Spotlight tentang aktor Simon Williams yang mendapat kekuatan super di balik layar Hollywood MCU."],
+      [3, "3C. Fase 5 Akhir & Fase 6 — Pemanasan Menuju Doomsday", "Earth-616 / Earth-828", "Daredevil: Born Again Season 2 (Maret 2026)", "Series", "2027", "Kelanjutan perlawanan Matt Murdock & sekutu melawan rezim Wali Kota Wilson Fisk."],
+      [3, "3C. Fase 5 Akhir & Fase 6 — Pemanasan Menuju Doomsday", "Earth-616 / Earth-828", "The Punisher: One Last Kill (Mei 2026)", "Special", "2027", "Aksi solo brutal Jon Bernthal sebagai Frank Castle tepat sebelum ia muncul bersama Spider-Man."],
+      [3, "3C. Fase 5 Akhir & Fase 6 — Pemanasan Menuju Doomsday", "Earth-616 / Earth-828", "Spider-Man: Brand New Day (Juli 2026)", "Film", "2028", "Babak baru Peter pasca-dilupakan dunia. Bertemu Punisher, Yelena Belova (New Avengers), beradu fisik dengan Bruce Banner/Hulk, & menghadapi Jean Grey (Sadie Sink)."],
+      [3, "3C. Fase 5 Akhir & Fase 6 — Pemanasan Menuju Doomsday", "Earth-616 / Earth-828", "VisionQuest (Okt–Nov 2026)", "Series", "2028", "Penutup trilogi WandaVision-Agatha-VisionQuest. White Vision pulihkan ingatan (vs bayangan Ultron) & pertemukan Billy & Tommy mencari Wanda."],
+      [3, "3C. Fase 5 Akhir & Fase 6 — Pemanasan Menuju Doomsday", "Earth-828", "The Fantastic Four: First Steps (2025)", "Film", "1960-an (Earth-828)", "Ditonton tepat sebelum Doomsday! Berlatar semesta retro-futuristik Earth-828; mengenalkan Reed, Sue, Johnny, Ben, Franklin Richards, & mid-credit jembatan Doctor Doom menuju Earth-616."],
+      [3, "3C. Fase 5 Akhir & Fase 6 — Pemanasan Menuju Doomsday", "Earth-616 / Earth-828", "Avengers: Endgame: Encore (Re-release 2026)", "Film", "Tambahan Menuju Doomsday", "Bonus: Versi tayang ulang 2026 dengan adegan baru nasib Bruce Banner pasca-Brand New Day yang didatangi langsung oleh Doctor Doom."],
+      [3, "3C. Fase 5 Akhir & Fase 6 — Pemanasan Menuju Doomsday", "Earth-616 / Earth-828 / Earth-10005", "Avengers: Doomsday (18 Des 2026)", "Film", "~2028 / Runtuhnya Multiverse", "Puncak besar! Incursion mempertemukan Earth-616, Earth-828, & Earth-10005. Keputusan Steve Rogers bersama Peggy memicu dendam Doctor Doom (RDJ) yang meruntuhkan Yggdrasil & membentuk Battleworld!"],
+
+      // BABAK 4
+      [4, "4. Spider-Verse, X-Men '97 & Cabang Animasi", "Earth-1610B", "Spider-Man: Into the Spider-Verse (2018)", "Animasi", "2018 (Earth-1610B)", "Awal kisah Miles Morales dan pertemuan berbagai varian Spider-Man dari seluruh Multiverse."],
+      [4, "4. Spider-Verse, X-Men '97 & Cabang Animasi", "Spider-Verse", "Spider-Man: Across the Spider-Verse (2023)", "Animasi", "~2019–2020 (Spider-Verse)", "Eksplisit menyebut Doctor Strange & Earth-199999 (MCU), plus cameo live-action Mrs. Chen (Venom) & Prowler (Homecoming)."],
+      [4, "4. Spider-Verse, X-Men '97 & Cabang Animasi", "Earth-92131", "X-Men: The Animated Series (1992–1997)", "Animasi", "1990-an (Earth-92131)", "Semesta animasi X-Men klasik yang menjadi referensi desain kursi kuning & musik tema Professor X di Multiverse of Madness."],
+      [4, "4. Spider-Verse, X-Men '97 & Cabang Animasi", "Earth-92131", "X-Men '97 Season 1 (2024) & Season 2 (2026)", "Animasi", "1997+ (Earth-92131)", "Kelanjutan langsung X-Men klasik sebagai bagian dari jadwal Multiverse Saga."],
+      [4, "4. Spider-Verse, X-Men '97 & Cabang Animasi", "Cabang Alternatif MCU", "Your Friendly Neighborhood Spider-Man Season 1 (2025)", "Animasi", "Cabang Alternatif MCU", "Cabang semesta alternatif di mana Norman Osborn (bukan Tony Stark) menjadi mentor Peter Parker."],
+
+      // BABAK 5
+      [5, "5. Jadwal Rilis 2027 Menuju Battleworld", "Cabang Alternatif MCU", "Your Friendly Neighborhood Spider-Man Season 2 (13 Jan 2027)", "Animasi", "Jadwal 2027 (Cabang Alternatif)", "Melanjutkan cabang semesta alternatif Peter Parker & Norman Osborn (10 episode)."],
+      [5, "5. Jadwal Rilis 2027 Menuju Battleworld", "Earth-616", "Daredevil: Born Again Season 3 (Maret 2027)", "Series", "Jadwal 2027 (Earth-616)", "Musim final konflik jalanan Matt Murdock melawan rezim Wali Kota Wilson Fisk di New York."],
+      [5, "5. Jadwal Rilis 2027 Menuju Battleworld", "Earth-42 / Spider-Verse", "Spider-Man: Beyond the Spider-Verse (18 Juni 2027)", "Animasi", "Jadwal 2027 (Earth-42 / Spider-Verse)", "Penutup trilogi animasi Miles Morales (Sony) di semesta Earth-42; puncak petualangan lintas semesta Spider-Man."],
+      [5, "5. Jadwal Rilis 2027 Menuju Battleworld", "Multiverse Animasi", "Marvel Zombies: The Winter Soldier & X-Men '97 Season 3 (2027)", "Animasi", "Jadwal 2027 (Multiverse)", "Ekspansi cabang Multiverse animasi (Okt 2027 / TBA 2027) sebelum seluruh semesta di-reset di akhir Fase 6."],
+      [5, "5. Jadwal Rilis 2027 Menuju Battleworld", "Battleworld", "Avengers: Secret Wars (17 Des 2027)", "Film", "Battleworld (Penutup Multiverse Saga)", "Melanjutkan langsung ending Doomsday & post-credit Savage Land di Battleworld—para pahlawan tersisa (Steve Rogers/Nomad, Avengers, F4, X-Men, varian Multiverse) berjuang menumbangkan God Emperor Doom!"]
+    ];
+
+    function buildDefaultItems() {
+      return RAW_DEFAULT_DATA.map((row, idx) => ({
+        id: 'mcu_' + (idx + 1) + '_' + Date.now().toString(36),
+        babak: row[0],
+        sub: row[1],
+        universe: row[2],
+        title: row[3],
+        type: row[4],
+        timeline: row[5],
+        reason: row[6],
+        posterUrl: '',
+        watched: false,
+        watchedAt: null
+      }));
+    }
+
+    // =========================================================================
+    // 3. APPLICATION STATE & STORAGE
+    // =========================================================================
+    let items = [];
+    let viewMode = localStorage.getItem('marvel_view_mode') || 'grid';
+    let draggedItemId = null;
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            items = parsed;
+            return;
+          }
+        }
+      } catch (err) {
+        console.error('Gagal membaca localStorage:', err);
+      }
+      items = buildDefaultItems();
+      saveData();
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (err) {
+        console.error('Gagal menyimpan ke localStorage:', err);
+        showToast('Gagal menyimpan ke browser storage!', 'error');
+      }
+    }
+
+    // =========================================================================
+    // 4. HELPER UTILITIES
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+        info: 'bg-slate-900/95 border-quantumCyan/50 text-cyan-200',
+        warning: 'bg-amber-950/95 border-tvaGold/50 text-amber-200',
+        error: 'bg-red-950/95 border-marvelRed/60 text-red-200'
+      };
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-2xl text-xs sm:text-sm font-medium flex items-center gap-2 backdrop-blur-md transition-all duration-300 translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    function generatePosterMarkup(item, orderNum, compact = false) {
+      const meta = BABAK_META[item.babak] || BABAK_META[1];
+      const hasUrl = item.posterUrl && item.posterUrl.trim() !== '';
+
+      const placeholderHtml = `
+        <div class="poster-fallback w-full h-full bg-gradient-to-br ${meta.gradient} poster-grid-bg flex flex-col justify-between p-2.5 relative overflow-hidden">
+          <div class="absolute -right-4 -top-4 w-16 h-16 rounded-full opacity-20 blur-xl" style="background:${meta.accent}"></div>
+          <div class="flex items-center justify-between gap-1 z-10">
+            <span class="font-display ${compact ? 'text-xs' : 'text-base'} tracking-wider text-white/90 bg-black/45 px-1.5 py-0.5 rounded">#${orderNum}</span>
+            ${!compact ? `<span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-black/50 text-slate-200 border border-white/10 truncate max-w-[65%]">${escapeHtml(item.universe || 'MCU')}</span>` : ''}
+          </div>
+          <div class="z-10 my-auto text-center px-1">
+            <div class="w-6 h-0.5 mx-auto mb-1.5 rounded-full" style="background:${meta.accent}"></div>
+            <p class="font-heading ${compact ? 'text-[10px] leading-tight line-clamp-3' : 'text-sm leading-snug line-clamp-3'} font-bold uppercase tracking-wide text-white drop-shadow">
+              ${escapeHtml(item.title)}
+            </p>
+          </div>
+          ${!compact ? `<div class="z-10 text-center"><span class="text-[10px] text-slate-400 font-medium">${escapeHtml(item.type)}</span></div>` : ''}
+        </div>
+      `;
+
+      if (!hasUrl) {
+        return placeholderHtml;
+      }
+
+      return `
+        <div class="w-full h-full relative bg-slate-900">
+          <img
+            src="${escapeHtml(item.posterUrl)}"
+            alt="${escapeHtml(item.title)}"
+            loading="lazy"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div style="display:none" class="w-full h-full absolute inset-0">
+            ${placeholderHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. DASHBOARD STATS, LAST WATCHED & UP NEXT
+    // =========================================================================
+    function renderDashboardStats() {
+      const total = items.length;
+      const watchedItems = items.filter(i => i.watched);
+      const watchedCount = watchedItems.length;
+      const pct = total > 0 ? Math.round((watchedCount / total) * 100) : 0;
+
+      document.getElementById('overallProgressText').textContent = `${watchedCount} / ${total} Ditonton`;
+      document.getElementById('overallProgressPct').textContent = `${pct}%`;
+      document.getElementById('overallProgressBar').style.width = `${pct}%`;
+
+      // Babak Mini Pills
+      const activeBabak = document.getElementById('filterBabak').value;
+      const pillsContainer = document.getElementById('babakPillsContainer');
+      pillsContainer.innerHTML = [1, 2, 3, 4, 5].map(b => {
+        const meta = BABAK_META[b];
+        const bItems = items.filter(i => Number(i.babak) === b);
+        const bWatched = bItems.filter(i => i.watched).length;
+        const bPct = bItems.length ? Math.round((bWatched / bItems.length) * 100) : 0;
+        const isSelected = String(activeBabak) === String(b);
+
+        return `
+          <button onclick="filterByBabak(${b})" class="text-left p-2.5 rounded-xl border transition cursor-pointer ${isSelected ? `bg-white/10 ${meta.pillBorder} ring-1 ring-white/20` : 'bg-slate-950/60 border-white/10 hover:bg-white/5'}">
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-heading font-bold uppercase tracking-wide text-white">${meta.short}</span>
+              <span class="font-semibold text-slate-300">${bWatched}/${bItems.length}</span>
+            </div>
+            <div class="text-[11px] text-slate-400 truncate mb-1.5">${meta.name}</div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-300" style="width:${bPct}%; background:${meta.accent}"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // Determine Last Watched (highest watchedAt, fallback to highest index watched)
+      let lastWatched = null;
+      let lastWatchedIndex = -1;
+      if (watchedItems.length > 0) {
+        let bestTimestamp = -1;
+        items.forEach((item, idx) => {
+          if (item.watched) {
+            const ts = item.watchedAt || 0;
+            if (ts > bestTimestamp || (ts === bestTimestamp && idx > lastWatchedIndex)) {
+              bestTimestamp = ts;
+              lastWatched = item;
+              lastWatchedIndex = idx;
+            }
+          }
+        });
+      }
+
+      const lastWatchedEl = document.getElementById('lastWatchedContent');
+      const lastOrderBadge = document.getElementById('lastWatchedOrder');
+      if (lastWatched) {
+        const meta = BABAK_META[lastWatched.babak] || BABAK_META[1];
+        lastOrderBadge.textContent = `#${lastWatchedIndex + 1}`;
+        lastOrderBadge.classList.remove('hidden');
+        lastWatchedEl.innerHTML = `
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h3 class="font-heading text-lg font-bold text-white truncate">${escapeHtml(lastWatched.title)}</h3>
+              <p class="text-xs text-slate-400 mt-0.5 truncate">
+                <span class="text-slate-200 font-medium">${meta.short}</span> • ${escapeHtml(lastWatched.timeline)}
+              </p>
+            </div>
+            <button onclick="scrollToItem('${lastWatched.id}')" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition cursor-pointer">
+              Lihat di Daftar
+            </button>
+          </div>
+        `;
+      } else {
+        lastOrderBadge.classList.add('hidden');
+        lastWatchedEl.innerHTML = `
+          <p class="text-sm text-slate-400">Belum ada judul yang ditandai selesai. Mulai centang dari <span class="text-white font-medium">#1 Eyes of Wakanda</span>!</p>
+        `;
+      }
+
+      // Determine Up Next (first unwatched after lastWatchedIndex, else very first unwatched)
+      let upNext = null;
+      let upNextIndex = -1;
+      if (lastWatchedIndex >= 0) {
+        for (let i = lastWatchedIndex + 1; i < items.length; i++) {
+          if (!items[i].watched) {
+            upNext = items[i];
+            upNextIndex = i;
+            break;
+          }
+        }
+      }
+      if (!upNext) {
+        for (let i = 0; i < items.length; i++) {
+          if (!items[i].watched) {
+            upNext = items[i];
+            upNextIndex = i;
+            break;
+          }
+        }
+      }
+
+      const upNextEl = document.getElementById('upNextContent');
+      const upNextOrderBadge = document.getElementById('upNextOrder');
+      if (upNext) {
+        const meta = BABAK_META[upNext.babak] || BABAK_META[1];
+        upNextOrderBadge.textContent = `#${upNextIndex + 1}`;
+        upNextOrderBadge.classList.remove('hidden');
+        upNextEl.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h3 class="font-heading text-lg font-bold text-white truncate">${escapeHtml(upNext.title)}</h3>
+              <p class="text-xs text-slate-400 mt-0.5 truncate">
+                <span class="text-amber-300 font-medium">${meta.short}</span> • ${escapeHtml(upNext.timeline)}
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="toggleWatched('${upNext.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-tvaGold hover:bg-amber-400 text-slate-950 transition cursor-pointer">
+                ✓ Tandai Selesai
+              </button>
+              <button onclick="scrollToItem('${upNext.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition cursor-pointer">
+                Lihat
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        upNextOrderBadge.classList.add('hidden');
+        upNextEl.innerHTML = `
+          <p class="text-sm text-emerald-300 font-medium">Luar biasa! Semua ${total} judul di Multiverse Timeline sudah selesai kamu tonton!</p>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 6. FILTERING & RENDERING (GRID & LIST VIEW)
+    // =========================================================================
+    function getFilteredEntries() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const babak = document.getElementById('filterBabak').value;
+      const status = document.getElementById('filterStatus').value;
+      const type = document.getElementById('filterType').value;
+
+      const isFiltered = q !== '' || babak !== 'all' || status !== 'all' || type !== 'all';
+      document.getElementById('clearFiltersBtn').classList.toggle('hidden', !isFiltered);
+
+      return items
+        .map((item, masterIndex) => ({ item, masterIndex }))
+        .filter(({ item }) => {
+          if (babak !== 'all' && String(item.babak) !== babak) return false;
+          if (status === 'watched' && !item.watched) return false;
+          if (status === 'unwatched' && item.watched) return false;
+          if (type !== 'all' && item.type !== type) return false;
+          if (q) {
+            const haystack = `${item.title} ${item.timeline} ${item.universe} ${item.sub} ${item.reason} ${item.type}`.toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+    }
+
+    function renderItems() {
+      const container = document.getElementById('itemsContainer');
+      const entries = getFilteredEntries();
+
+      document.getElementById('resultSummary').innerHTML =
+        `Menampilkan <span class="text-white font-semibold">${entries.length}</span> dari <span class="text-white font-semibold">${items.length}</span> judul`;
+
+      // Update view toggle button styles
+      const btnGrid = document.getElementById('btnViewGrid');
+      const btnList = document.getElementById('btnViewList');
+      btnGrid.className = `flex-1 p-2 rounded-lg flex items-center justify-center transition cursor-pointer ${viewMode === 'grid' ? 'bg-marvelRed text-white' : 'text-slate-400 hover:text-white'}`;
+      btnList.className = `flex-1 p-2 rounded-lg flex items-center justify-center transition cursor-pointer ${viewMode === 'list' ? 'bg-marvelRed text-white' : 'text-slate-400 hover:text-white'}`;
+
+      if (entries.length === 0) {
+        container.innerHTML = `
+          <div class="glass-panel rounded-2xl p-12 text-center space-y-3">
+            <p class="font-display text-2xl text-slate-300 tracking-wide">TIDAK ADA JUDUL DITEMUKAN</p>
+            <p class="text-sm text-slate-400">Coba ubah kata kunci pencarian atau reset filter yang aktif.</p>
+            <button onclick="clearFilters()" class="px-4 py-2 rounded-xl bg-marvelRed hover:bg-red-600 text-white text-xs font-semibold cursor-pointer">Reset Filter</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (viewMode === 'grid') {
+        container.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            ${entries.map(({ item, masterIndex }) => renderGridCard(item, masterIndex)).join('')}
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="space-y-3">
+            ${entries.map(({ item, masterIndex }) => renderListRow(item, masterIndex)).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function renderGridCard(item, masterIndex) {
+      const orderNum = masterIndex + 1;
+      const meta = BABAK_META[item.babak] || BABAK_META[1];
+      const isFirst = masterIndex === 0;
+      const isLast = masterIndex === items.length - 1;
+
+      return `
+        <article
+          id="card-${item.id}"
+          draggable="true"
+          ondragstart="handleDragStart(event, '${item.id}')"
+          ondragover="handleDragOver(event)"
+          ondragleave="handleDragLeave(event)"
+          ondrop="handleDrop(event, '${item.id}')"
+          ondragend="handleDragEnd(event)"
+          class="marvel-card glass-panel rounded-2xl overflow-hidden flex flex-col ${item.watched ? 'watched-card' : ''}"
+        >
+          <!-- Poster Area -->
+          <div class="relative aspect-[16/10] sm:aspect-[2/2.3] w-full overflow-hidden group bg-slate-950">
+            ${generatePosterMarkup(item, orderNum, false)}
+
+            <!-- Top-Left Order Badge -->
+            <div class="absolute top-2.5 left-2.5 z-20 flex items-center gap-1.5">
+              <span class="font-display text-lg leading-none px-2 py-1 rounded-md bg-black/80 text-white border border-white/15 shadow-lg">
+                #${orderNum}
+              </span>
+              ${item.watched ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider shadow">SELESAI</span>` : ''}
+            </div>
+
+            <!-- Top-Right Quick Poster URL Button -->
+            <button
+              onclick="openPosterModal('${item.id}')"
+              title="Pasang / Ganti Link Foto Poster"
+              class="absolute top-2.5 right-2.5 z-20 px-2.5 py-1 rounded-lg bg-black/75 hover:bg-quantumCyan hover:text-slate-950 text-slate-200 border border-white/15 text-[11px] font-semibold backdrop-blur-md transition cursor-pointer"
+            >
+              ${item.posterUrl ? 'Ganti Foto' : '+ Link Foto'}
+            </button>
+
+            <!-- Bottom Gradient Overlay for Type & Universe -->
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0d1018] via-[#0d1018]/70 to-transparent pt-8 pb-2 px-3 flex items-center justify-between gap-2 z-10">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${meta.badge}">
+                ${meta.short}
+              </span>
+              <span class="text-[10px] font-semibold text-slate-300 bg-black/60 px-2 py-0.5 rounded border border-white/10 truncate">
+                ${escapeHtml(item.type)}
+              </span>
+            </div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="p-3.5 flex-1 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-1.5 text-[11px] text-tvaGold font-semibold">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span class="truncate">${escapeHtml(item.timeline)}</span>
+              </div>
+
+              <h3 class="font-heading text-base font-bold text-white leading-snug">
+                ${escapeHtml(item.title)}
+              </h3>
+
+              <div class="text-[11px] text-slate-400 truncate">
+                <span class="text-slate-300 font-medium">${escapeHtml(item.universe || 'MCU')}</span>
+                ${item.sub ? ` • ${escapeHtml(item.sub)}` : ''}
+              </div>
+
+              <p class="text-xs text-slate-300/90 leading-relaxed line-clamp-3 pt-1">
+                ${escapeHtml(item.reason)}
+              </p>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="pt-3 border-t border-white/10 space-y-2">
+              <!-- Checklist Toggle -->
+              <button
+                onclick="toggleWatched('${item.id}')"
+                class="w-full py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer ${
+                  item.watched
+                    ? 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40'
+                    : 'bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10'
+                }"
+              >
+                <span>${item.watched ? '✓ Sudah Ditonton' : '○ Tandai Sudah Nonton'}</span>
+              </button>
+
+              <!-- Reorder & CRUD Row -->
+              <div class="flex items-center justify-between gap-1.5">
+                <div class="flex items-center gap-1">
+                  <button
+                    onclick="moveItem('${item.id}', -1)"
+                    ${isFirst ? 'disabled' : ''}
+                    title="Geser ke atas (tukar urutan)"
+                    class="px-2 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-white/10 border border-white/10 text-slate-300 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                  >▲</button>
+                  <button
+                    onclick="moveItem('${item.id}', 1)"
+                    ${isLast ? 'disabled' : ''}
+                    title="Geser ke bawah (tukar urutan)"
+                    class="px-2 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-white/10 border border-white/10 text-slate-300 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                  >▼</button>
+                </div>
+
+                <div class="flex items-center gap-1">
+                  <button
+                    onclick="openItemModal('${item.id}')"
+                    class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white/5 hover:bg-tvaGold/20 hover:text-amber-300 border border-white/10 text-slate-300 transition cursor-pointer"
+                  >Edit</button>
+                  <button
+                    onclick="openDeleteModal('${item.id}')"
+                    class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white/5 hover:bg-red-500/20 hover:text-red-300 border border-white/10 text-slate-300 transition cursor-pointer"
+                  >Hapus</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderListRow(item, masterIndex) {
+      const orderNum = masterIndex + 1;
+      const meta = BABAK_META[item.babak] || BABAK_META[1];
+      const isFirst = masterIndex === 0;
+      const isLast = masterIndex === items.length - 1;
+
+      return `
+        <article
+          id="card-${item.id}"
+          draggable="true"
+          ondragstart="handleDragStart(event, '${item.id}')"
+          ondragover="handleDragOver(event)"
+          ondragleave="handleDragLeave(event)"
+          ondrop="handleDrop(event, '${item.id}')"
+          ondragend="handleDragEnd(event)"
+          class="marvel-card glass-panel rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center gap-3.5 ${item.watched ? 'watched-card' : ''}"
+        >
+          <!-- Order + Poster Thumbnail -->
+          <div class="flex items-center gap-3 shrink-0 w-full sm:w-auto">
+            <div class="flex flex-col items-center gap-1">
+              <span class="font-display text-xl text-white leading-none">#${orderNum}</span>
+              <div class="flex sm:flex-col gap-1">
+                <button onclick="moveItem('${item.id}', -1)" ${isFirst ? 'disabled' : ''} class="px-1.5 py-0.5 rounded bg-slate-900 hover:bg-white/10 border border-white/10 text-[10px] text-slate-300 disabled:opacity-30 cursor-pointer">▲</button>
+                <button onclick="moveItem('${item.id}', 1)" ${isLast ? 'disabled' : ''} class="px-1.5 py-0.5 rounded bg-slate-900 hover:bg-white/10 border border-white/10 text-[10px] text-slate-300 disabled:opacity-30 cursor-pointer">▼</button>
+              </div>
+            </div>
+
+            <div onclick="openPosterModal('${item.id}')" title="Klik untuk pasang/ganti link poster" class="w-16 h-24 rounded-xl overflow-hidden border border-white/15 shrink-0 cursor-pointer relative group">
+              ${generatePosterMarkup(item, orderNum, true)}
+              <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition text-[10px] font-bold text-white text-center p-1">
+                Link Foto
+              </div>
+            </div>
+
+            <!-- Mobile Title Header -->
+            <div class="sm:hidden flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded border ${meta.badge}">${meta.short}</span>
+                <span class="text-[10px] text-tvaGold font-semibold">${escapeHtml(item.timeline)}</span>
+              </div>
+              <h3 class="font-heading text-base font-bold text-white leading-snug">${escapeHtml(item.title)}</h3>
+            </div>
+          </div>
+
+          <!-- Center Info -->
+          <div class="flex-1 min-w-0 space-y-1">
+            <div class="hidden sm:flex flex-wrap items-center gap-2">
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded border ${meta.badge}">${meta.short}</span>
+              <span class="text-xs font-semibold text-tvaGold">${escapeHtml(item.timeline)}</span>
+              <span class="text-[11px] text-slate-400">• ${escapeHtml(item.universe || 'MCU')} • ${escapeHtml(item.type)}</span>
+            </div>
+            <h3 class="hidden sm:block font-heading text-lg font-bold text-white leading-tight">${escapeHtml(item.title)}</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(item.reason)}</p>
+          </div>
+
+          <!-- Right Actions -->
+          <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-white/10 shrink-0">
+            <button
+              onclick="toggleWatched('${item.id}')"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+                item.watched
+                  ? 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40'
+                  : 'bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10'
+              }"
+            >
+              ${item.watched ? '✓ Selesai' : '○ Belum'}
+            </button>
+
+            <div class="flex items-center gap-1.5">
+              <button onclick="openPosterModal('${item.id}')" class="px-2.5 py-1.5 rounded-lg text-xs bg-white/5 hover:bg-cyan-500/20 hover:text-cyan-300 border border-white/10 text-slate-300 cursor-pointer">Foto</button>
+              <button onclick="openItemModal('${item.id}')" class="px-2.5 py-1.5 rounded-lg text-xs bg-white/5 hover:bg-tvaGold/20 hover:text-amber-300 border border-white/10 text-slate-300 cursor-pointer">Edit</button>
+              <button onclick="openDeleteModal('${item.id}')" class="px-2.5 py-1.5 rounded-lg text-xs bg-white/5 hover:bg-red-500/20 hover:text-red-300 border border-white/10 text-slate-300 cursor-pointer">Hapus</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAll() {
+      renderDashboardStats();
+      renderItems();
+    }
+
+    // =========================================================================
+    // 7. INTERACTIONS: CHECKLIST, FILTERS, SCROLL, REORDER
+    // =========================================================================
+    function toggleWatched(id) {
+      const idx = items.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      items[idx].watched = !items[idx].watched;
+      items[idx].watchedAt = items[idx].watched ? Date.now() : null;
+      saveData();
+      renderAll();
+      showToast(
+        items[idx].watched
+          ? `Ditandai selesai: ${items[idx].title}`
+          : `Status dibatalkan: ${items[idx].title}`,
+        items[idx].watched ? 'success' : 'info'
+      );
+    }
+
+    function moveItem(id, delta) {
+      const idx = items.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      const targetIdx = idx + delta;
+      if (targetIdx < 0 || targetIdx >= items.length) return;
+
+      const temp = items[idx];
+      items[idx] = items[targetIdx];
+      items[targetIdx] = temp;
+
+      saveData();
+      renderAll();
+      showToast(`Urutan ditukar: #${idx + 1} ↔ #${targetIdx + 1}`, 'info');
+    }
+
+    function filterByBabak(babakNum) {
+      const select = document.getElementById('filterBabak');
+      select.value = select.value === String(babakNum) ? 'all' : String(babakNum);
+      renderAll();
+    }
+
+    function clearFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('filterBabak').value = 'all';
+      document.getElementById('filterStatus').value = 'all';
+      document.getElementById('filterType').value = 'all';
+      renderAll();
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      localStorage.setItem('marvel_view_mode', mode);
+      renderItems();
+    }
+
+    function scrollToItem(id) {
+      let el = document.getElementById(`card-${id}`);
+      if (!el) {
+        clearFilters();
+        el = document.getElementById(`card-${id}`);
+      }
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.remove('highlight-pulse');
+        void el.offsetWidth;
+        el.classList.add('highlight-pulse');
+      }
+    }
+
+    // Drag & Drop Handlers
+    function handleDragStart(e, id) {
+      draggedItemId = id;
+      e.dataTransfer.effectAllowed = 'move';
+      e.currentTarget.classList.add('dragging');
+    }
+    function handleDragOver(e) {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      e.currentTarget.classList.add('drag-over');
+    }
+    function handleDragLeave(e) {
+      e.currentTarget.classList.remove('drag-over');
+    }
+    function handleDrop(e, targetId) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drag-over');
+      if (!draggedItemId || draggedItemId === targetId) return;
+
+      const fromIdx = items.findIndex(i => i.id === draggedItemId);
+      const toIdx = items.findIndex(i => i.id === targetId);
+      if (fromIdx === -1 || toIdx === -1) return;
+
+      const [moved] = items.splice(fromIdx, 1);
+      items.splice(toIdx, 0, moved);
+      saveData();
+      renderAll();
+      showToast(`"${moved.title}" dipindah ke urutan #${toIdx + 1}`, 'info');
+    }
+    function handleDragEnd(e) {
+      e.currentTarget.classList.remove('dragging');
+      draggedItemId = null;
+    }
+
+    // =========================================================================
+    // 8. CRUD MODALS: CREATE / EDIT / QUICK POSTER / DELETE / RESET
+    // =========================================================================
+    function openItemModal(id = null) {
+      const modal = document.getElementById('itemModal');
+      const isEdit = Boolean(id);
+      const item = isEdit ? items.find(i => i.id === id) : null;
+      const currentIndex = isEdit ? items.findIndex(i => i.id === id) : items.length;
+
+      document.getElementById('itemModalTitle').textContent = isEdit ? 'EDIT JUDUL & URUTAN' : 'TAMBAH JUDUL BARU';
+      document.getElementById('formItemId').value = isEdit ? item.id : '';
+      document.getElementById('formTitle').value = isEdit ? item.title : '';
+      document.getElementById('formBabak').value = isEdit ? item.babak : 3;
+      document.getElementById('formType').value = isEdit ? item.type : 'Film';
+      document.getElementById('formUniverse').value = isEdit ? item.universe : 'Earth-616';
+      document.getElementById('formTimeline').value = isEdit ? item.timeline : '';
+      document.getElementById('formSub').value = isEdit ? item.sub : '';
+      document.getElementById('formPosterUrl').value = isEdit ? (item.posterUrl || '') : '';
+      document.getElementById('formReason').value = isEdit ? item.reason : '';
+      document.getElementById('formWatched').checked = isEdit ? Boolean(item.watched) : false;
+
+      const maxOrder = isEdit ? items.length : items.length + 1;
+      document.getElementById('maxOrderHint').textContent = maxOrder;
+      const orderInput = document.getElementById('formOrder');
+      orderInput.max = maxOrder;
+      orderInput.value = currentIndex + 1;
+
+      updateFormPosterPreview();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeItemModal() {
+      const modal = document.getElementById('itemModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateFormPosterPreview() {
+      const url = document.getElementById('formPosterUrl').value.trim();
+      const title = document.getElementById('formTitle').value.trim() || 'Judul Marvel';
+      const babak = Number(document.getElementById('formBabak').value) || 1;
+      const universe = document.getElementById('formUniverse').value.trim() || 'MCU';
+      const type = document.getElementById('formType').value || 'Film';
+      const order = Number(document.getElementById('formOrder').value) || items.length + 1;
+
+      document.getElementById('formPosterPreview').innerHTML = generatePosterMarkup(
+        { title, babak, universe, type, posterUrl: url },
+        order,
+        false
+      );
+    }
+
+    function saveItemForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('formItemId').value;
+      const title = document.getElementById('formTitle').value.trim();
+      if (!title) return;
+
+      const babak = Number(document.getElementById('formBabak').value);
+      const type = document.getElementById('formType').value;
+      const universe = document.getElementById('formUniverse').value.trim() || 'Earth-616';
+      const timeline = document.getElementById('formTimeline').value.trim() || '-';
+      const sub = document.getElementById('formSub').value.trim();
+      const posterUrl = document.getElementById('formPosterUrl').value.trim();
+      const reason = document.getElementById('formReason').value.trim();
+      const watched = document.getElementById('formWatched').checked;
+      let targetOrder = parseInt(document.getElementById('formOrder').value, 10);
+
+      if (id) {
+        const oldIdx = items.findIndex(i => i.id === id);
+        if (oldIdx === -1) return;
+        const oldItem = items[oldIdx];
+        const updated = {
+          ...oldItem,
+          title, babak, type, universe, timeline, sub, posterUrl, reason, watched,
+          watchedAt: watched ? (oldItem.watchedAt || Date.now()) : null
+        };
+        items.splice(oldIdx, 1);
+        const clampedIdx = Math.max(0, Math.min(items.length, (isNaN(targetOrder) ? oldIdx + 1 : targetOrder) - 1));
+        items.splice(clampedIdx, 0, updated);
+        showToast(`Berhasil memperbarui "${title}"`, 'success');
+      } else {
+        const newItem = {
+          id: 'mcu_custom_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          title, babak, type, universe, timeline, sub, posterUrl, reason, watched,
+          watchedAt: watched ? Date.now() : null
+        };
+        const clampedIdx = Math.max(0, Math.min(items.length, (isNaN(targetOrder) ? items.length + 1 : targetOrder) - 1));
+        items.splice(clampedIdx, 0, newItem);
+        showToast(`"${title}" ditambahkan di urutan #${clampedIdx + 1}`, 'success');
+      }
+
+      saveData();
+      closeItemModal();
+      renderAll();
+    }
+
+    // Quick Poster Modal
+    function openPosterModal(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('posterModalItemId').value = id;
+      document.getElementById('posterModalItemTitle').textContent = item.title;
+      document.getElementById('quickPosterInput').value = item.posterUrl || '';
+      updateQuickPosterPreview();
+
+      const modal = document.getElementById('posterModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('quickPosterInput').focus(), 50);
+    }
+
+    function closePosterModal() {
+      const modal = document.getElementById('posterModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateQuickPosterPreview() {
+      const id = document.getElementById('posterModalItemId').value;
+      const idx = items.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      const url = document.getElementById('quickPosterInput').value.trim();
+      document.getElementById('quickPosterPreview').innerHTML = generatePosterMarkup(
+        { ...items[idx], posterUrl: url },
+        idx + 1,
+        true
+      );
+    }
+
+    function clearQuickPosterInput() {
+      document.getElementById('quickPosterInput').value = '';
+      updateQuickPosterPreview();
+    }
+
+    function saveQuickPoster(e) {
+      e.preventDefault();
+      const id = document.getElementById('posterModalItemId').value;
+      const idx = items.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      items[idx].posterUrl = document.getElementById('quickPosterInput').value.trim();
+      saveData();
+      closePosterModal();
+      renderAll();
+      showToast('Link poster berhasil diperbarui!', 'success');
+    }
+
+    // Confirmation Modal (Delete & Reset)
+    function openDeleteModal(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('confirmModalTitle').textContent = 'Hapus Judul';
+      document.getElementById('confirmModalMessage').textContent =
+        `Yakin ingin menghapus "${item.title}" dari daftar timeline kamu?`;
+      const btn = document.getElementById('confirmModalActionBtn');
+      btn.textContent = 'Ya, Hapus';
+      btn.onclick = () => {
+        items = items.filter(i => i.id !== id);
+        saveData();
+        closeConfirmModal();
+        renderAll();
+        showToast(`"${item.title}" dihapus.`, 'warning');
+      };
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openResetModal() {
+      document.getElementById('confirmModalTitle').textContent = 'Reset Data Default';
+      document.getElementById('confirmModalMessage').textContent =
+        'Semua checklist, link poster, dan editan kustom akan dihapus lalu dikembalikan ke 138 urutan default Road to Secret Wars. Lanjutkan?';
+      const btn = document.getElementById('confirmModalActionBtn');
+      btn.textContent = 'Ya, Reset Semua';
+      btn.onclick = () => {
+        items = buildDefaultItems();
+        saveData();
+        closeConfirmModal();
+        clearFilters();
+        showToast('Data berhasil di-reset ke 138 judul default!', 'info');
+      };
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 9. EXPORT & IMPORT JSON
+    // =========================================================================
+    function exportJSON() {
+      try {
+        const blob = new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `marvel-chronology-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Backup JSON berhasil diunduh!', 'success');
+      } catch (err) {
+        showToast('Gagal mengekspor data JSON.', 'error');
+      }
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed) || parsed.length === 0 || !parsed[0].title) {
+            throw new Error('Format tidak valid');
+          }
+          items = parsed;
+          saveData();
+          renderAll();
+          showToast(`Berhasil mengimpor ${items.length} judul!`, 'success');
+        } catch (err) {
+          showToast('File JSON tidak valid atau rusak.', 'error');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 10. INITIALIZE APP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
