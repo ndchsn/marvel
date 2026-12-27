@@ -149,6 +149,18 @@
 
       <!-- Primary Utility Actions -->
       <div class="flex flex-wrap items-center gap-2">
+        <!-- Cloud Sync Status Pill -->
+        <button id="cloudSyncBadge" onclick="openCloudModal()" title="Pengaturan & Sinkronisasi Google Drive" class="inline-flex items-center gap-1.5 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-medium px-3 py-2 rounded-lg transition cursor-pointer">
+          <span id="cloudSyncDot" class="w-2 h-2 rounded-full bg-tvaGold animate-pulse"></span>
+          <span id="cloudSyncText">Memuat Drive...</span>
+        </button>
+
+        <!-- Admin Mode Toggle -->
+        <button id="adminModeBtn" onclick="openCloudModal()" title="Buka / Kunci Mode Admin (PIN)" class="inline-flex items-center gap-1.5 bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 text-xs font-semibold px-3 py-2 rounded-lg transition cursor-pointer">
+          <span id="adminModeIcon">🔒</span>
+          <span id="adminModeLabel">Pengunjung</span>
+        </button>
+
         <button onclick="openItemModal()" class="inline-flex items-center gap-1.5 bg-marvelRed hover:bg-red-600 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg shadow-lg shadow-red-950/50 transition cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
           <span>Tambah Judul</span>
@@ -159,7 +171,7 @@
           <span class="hidden sm:inline">Export</span>
         </button>
 
-        <button onclick="document.getElementById('importFileInput').click()" title="Import backup JSON" class="inline-flex items-center gap-1.5 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-medium px-3 py-2 rounded-lg transition cursor-pointer">
+        <button onclick="triggerImportJSON()" title="Import backup JSON" class="inline-flex items-center gap-1.5 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-medium px-3 py-2 rounded-lg transition cursor-pointer">
           <svg class="w-4 h-4 text-tvaGold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
           <span class="hidden sm:inline">Import</span>
         </button>
@@ -175,6 +187,24 @@
 
   <!-- ==================== MAIN CONTENT ==================== -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- FIRST-TIME GOOGLE DRIVE SYNC BANNER -->
+    <div id="driveSetupBanner" class="hidden glass-panel rounded-2xl p-4 border border-quantumCyan/40 bg-cyan-950/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div class="space-y-0.5">
+        <p class="text-xs font-bold uppercase tracking-wider text-quantumCyan">Sinkronisasi Awal Google Drive</p>
+        <p class="text-xs sm:text-sm text-slate-300">
+          Folder Google Drive kamu belum memiliki file <code class="text-tvaGold">marvel_data.json</code>. Masuk <strong>Mode Admin</strong> lalu klik <strong>Upload Data ke Drive</strong> agar semua progres &amp; poster langsung sinkron di semua browser/HP.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openCloudModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-quantumCyan hover:bg-cyan-400 text-slate-950 transition cursor-pointer">
+          Buka Cloud Sync
+        </button>
+        <button onclick="document.getElementById('driveSetupBanner').classList.add('hidden')" class="px-2.5 py-2 rounded-xl text-xs text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 cursor-pointer">
+          Tutup
+        </button>
+      </div>
+    </div>
 
     <!-- 1. TOP PROGRESS & HIGHLIGHT DASHBOARD -->
     <section class="space-y-4">
@@ -384,8 +414,9 @@
 
         <!-- Poster URL -->
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Link URL Poster (Opsional — tinggal paste URL gambar)</label>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Link URL Poster (Opsional — otomatis disimpan ke Google Drive)</label>
           <input type="url" id="formPosterUrl" oninput="updateFormPosterPreview()" placeholder="https://image.tmdb.org/t/p/w500/..." class="w-full bg-slate-950 border border-white/15 focus:border-quantumCyan rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
+          <p class="text-[11px] text-slate-500 mt-1">URL gambar eksternal akan otomatis diunduh &amp; disimpan permanen ke folder Google Drive kamu saat disimpan.</p>
         </div>
 
         <!-- Reason -->
@@ -412,7 +443,7 @@
         <!-- Modal Footer -->
         <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-white/10">
           <button type="button" onclick="closeItemModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-300 bg-white/5 hover:bg-white/10 transition cursor-pointer">Batal</button>
-          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-marvelRed hover:bg-red-600 shadow-lg shadow-red-950/50 transition cursor-pointer">Simpan Perubahan</button>
+          <button type="submit" id="saveItemSubmitBtn" class="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-marvelRed hover:bg-red-600 shadow-lg shadow-red-950/50 transition cursor-pointer disabled:opacity-50 disabled:cursor-wait">Simpan Perubahan</button>
         </div>
       </form>
     </div>
@@ -438,14 +469,14 @@
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Paste URL Gambar (https://...)</label>
           <input type="url" id="quickPosterInput" oninput="updateQuickPosterPreview()" placeholder="https://..." class="w-full bg-slate-950 border border-white/15 focus:border-quantumCyan rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
-          <p class="text-[11px] text-slate-500 mt-1">Kosongkan untuk kembali ke placeholder grafis Marvel.</p>
+          <p class="text-[11px] text-slate-400 mt-1">Link foto otomatis diunduh &amp; disimpan ke Google Drive kamu agar tampil di semua device. Kosongkan untuk kembali ke placeholder.</p>
         </div>
 
         <div class="flex items-center justify-between pt-2">
           <button type="button" onclick="clearQuickPosterInput()" class="text-xs text-red-400 hover:text-red-300 font-medium cursor-pointer">Hapus Foto</button>
           <div class="flex gap-2">
             <button type="button" onclick="closePosterModal()" class="px-3.5 py-2 rounded-xl text-xs font-medium text-slate-300 bg-white/5 hover:bg-white/10 cursor-pointer">Batal</button>
-            <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-quantumCyan hover:bg-cyan-500 text-slate-950 cursor-pointer">Simpan Poster</button>
+            <button type="submit" id="savePosterSubmitBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-quantumCyan hover:bg-cyan-400 text-slate-950 cursor-pointer disabled:opacity-50 disabled:cursor-wait">Simpan ke Drive</button>
           </div>
         </div>
       </form>
@@ -469,6 +500,104 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: GOOGLE DRIVE SYNC & ADMIN PIN ==================== -->
+  <div id="cloudModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="glass-panel w-full max-w-lg rounded-2xl border border-white/15 shadow-2xl overflow-hidden my-auto">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-white/[0.02]">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">☁️</span>
+          <div>
+            <h3 class="font-display text-2xl tracking-wide text-white leading-none">GOOGLE DRIVE CLOUD SYNC</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">Sinkronisasi data &amp; poster lintas browser / HP</p>
+          </div>
+        </div>
+        <button onclick="closeCloudModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+        <!-- Status Summary Box -->
+        <div class="rounded-xl bg-slate-950/80 border border-white/10 p-3.5 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Status Koneksi Drive</p>
+            <p id="cloudModalStatusText" class="text-sm font-semibold text-white mt-0.5">Memeriksa...</p>
+            <p id="cloudModalLastSync" class="text-[11px] text-slate-400 mt-0.5"></p>
+          </div>
+          <button onclick="fetchFromDrive(true)" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-cyan-300 transition cursor-pointer">
+            ↻ Refresh
+          </button>
+        </div>
+
+        <!-- Admin PIN Section (Locked State) -->
+        <form id="adminPinForm" onsubmit="unlockAdminMode(event)" class="space-y-3 rounded-xl bg-white/[0.02] border border-white/10 p-4">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold uppercase tracking-wider text-tvaGold">🔒 Masuk Mode Admin</label>
+            <span class="text-[11px] text-slate-400">Wajib untuk edit &amp; simpan ke Drive</span>
+          </div>
+          <input
+            type="password"
+            id="adminPinInput"
+            placeholder="Masukkan ADMIN_PIN Google Apps Script kamu..."
+            autocomplete="current-password"
+            class="w-full bg-slate-950 border border-white/15 focus:border-tvaGold rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"
+          />
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
+              <input type="checkbox" id="rememberPinCheckbox" checked class="w-3.5 h-3.5 accent-tvaGold rounded cursor-pointer" />
+              <span>Ingat PIN di browser ini</span>
+            </label>
+            <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-tvaGold hover:bg-amber-400 text-slate-950 transition cursor-pointer">
+              🔓 Aktifkan Mode Admin
+            </button>
+          </div>
+        </form>
+
+        <!-- Admin Active Section (Unlocked State) -->
+        <div id="adminUnlockedBox" class="hidden space-y-3 rounded-xl bg-emerald-950/30 border border-emerald-500/40 p-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-emerald-400">🔓 Mode Admin Aktif</p>
+              <p class="text-xs text-slate-300 mt-0.5">Setiap perubahan checklist, CRUD, urutan, &amp; link foto otomatis tersimpan ke Google Drive.</p>
+            </div>
+            <button onclick="lockAdminMode()" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-500/20 hover:bg-red-500/30 border border-red-500/40 text-red-300 transition cursor-pointer">
+              Kunci
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-emerald-500/20">
+            <button id="btnPushDrive" onclick="syncDataToDrive(true)" class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition cursor-pointer disabled:opacity-50">
+              ↑ Upload Data Lokal ke Drive
+            </button>
+            <button id="btnMigrateImages" onclick="migrateExternalImagesToDrive()" class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-quantumCyan hover:bg-cyan-400 text-slate-950 transition cursor-pointer disabled:opacity-50">
+              🖼️ Migrasi Foto ke Drive
+            </button>
+          </div>
+          <p id="migrateProgressText" class="hidden text-[11px] text-cyan-300 font-medium"></p>
+        </div>
+
+        <!-- Endpoint URL Configuration -->
+        <details class="rounded-xl bg-slate-950/60 border border-white/10 p-3.5">
+          <summary class="text-xs font-semibold text-slate-300 cursor-pointer select-none">
+            ⚙️ Pengaturan URL Google Apps Script (Opsional)
+          </summary>
+          <div class="mt-3 space-y-2.5">
+            <input
+              type="url"
+              id="appsScriptUrlInput"
+              placeholder="https://script.google.com/macros/s/.../exec"
+              class="w-full bg-slate-950 border border-white/15 focus:border-quantumCyan rounded-lg px-3 py-2 text-xs text-slate-200 outline-none font-mono"
+            />
+            <div class="flex justify-between items-center gap-2">
+              <button type="button" onclick="resetAppsScriptUrl()" class="text-[11px] text-slate-400 hover:text-white cursor-pointer">Kembalikan URL Default</button>
+              <button type="button" onclick="saveAppsScriptUrl()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-white cursor-pointer">Simpan URL &amp; Refresh</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
@@ -478,6 +607,10 @@
     // 1. CONSTANTS & BABAK METADATA
     // =========================================================================
     const STORAGE_KEY = 'marvel_chronology_secret_wars_2027_v1';
+    const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxzUaervMdHmubLvR0krSAVk0owoRNvfjfmmAC0CXaGX7Iq95ivNWEcON25qAgechMi/exec';
+    const SCRIPT_URL_KEY = 'marvel_apps_script_url_v1';
+    const ADMIN_PIN_SESSION_KEY = 'marvel_admin_pin_session_v1';
+    const ADMIN_PIN_LOCAL_KEY = 'marvel_admin_pin_local_v1';
 
     const BABAK_META = {
       1: {
@@ -709,11 +842,79 @@
     }
 
     // =========================================================================
-    // 3. APPLICATION STATE & STORAGE
+    // 3. APPLICATION STATE, LOCAL STORAGE & GOOGLE DRIVE CLOUD SYNC
     // =========================================================================
     let items = [];
     let viewMode = localStorage.getItem('marvel_view_mode') || 'grid';
     let draggedItemId = null;
+
+    let adminPin = localStorage.getItem(ADMIN_PIN_LOCAL_KEY) || sessionStorage.getItem(ADMIN_PIN_SESSION_KEY) || '';
+    let driveSyncTimer = null;
+    let isDriveSyncing = false;
+    let pendingDriveSync = false;
+    let driveHasData = false;
+    let lastSyncLabel = '';
+
+    function getAppsScriptUrl() {
+      return (localStorage.getItem(SCRIPT_URL_KEY) || DEFAULT_APPS_SCRIPT_URL).trim();
+    }
+
+    function isAdminUnlocked() {
+      return Boolean(adminPin && adminPin.trim() !== '');
+    }
+
+    function isDriveHostedUrl(url) {
+      if (!url) return false;
+      return /^https:\/\/(drive\.google\.com|lh3\.googleusercontent\.com)\//i.test(url.trim());
+    }
+
+    function setCloudStatus(state, text) {
+      const dot = document.getElementById('cloudSyncDot');
+      const label = document.getElementById('cloudSyncText');
+      const modalStatus = document.getElementById('cloudModalStatusText');
+      const modalLast = document.getElementById('cloudModalLastSync');
+
+      const styles = {
+        loading: 'w-2 h-2 rounded-full bg-tvaGold animate-pulse',
+        synced: 'w-2 h-2 rounded-full bg-emerald-400',
+        empty: 'w-2 h-2 rounded-full bg-quantumCyan',
+        error: 'w-2 h-2 rounded-full bg-marvelRed'
+      };
+      if (dot) dot.className = styles[state] || styles.loading;
+      if (label) label.textContent = text;
+      if (modalStatus) modalStatus.textContent = text;
+      if (modalLast) modalLast.textContent = lastSyncLabel ? `Sinkron terakhir: ${lastSyncLabel}` : '';
+    }
+
+    function updateAdminUI() {
+      const unlocked = isAdminUnlocked();
+      const btn = document.getElementById('adminModeBtn');
+      const icon = document.getElementById('adminModeIcon');
+      const label = document.getElementById('adminModeLabel');
+      const pinForm = document.getElementById('adminPinForm');
+      const unlockedBox = document.getElementById('adminUnlockedBox');
+
+      if (btn && icon && label) {
+        if (unlocked) {
+          btn.className = 'inline-flex items-center gap-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold px-3 py-2 rounded-lg transition cursor-pointer';
+          icon.textContent = '🔓';
+          label.textContent = 'Mode Admin';
+        } else {
+          btn.className = 'inline-flex items-center gap-1.5 bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 text-xs font-semibold px-3 py-2 rounded-lg transition cursor-pointer';
+          icon.textContent = '🔒';
+          label.textContent = 'Pengunjung';
+        }
+      }
+      if (pinForm) pinForm.classList.toggle('hidden', unlocked);
+      if (unlockedBox) unlockedBox.classList.toggle('hidden', !unlocked);
+    }
+
+    function requireAdmin(actionLabel = 'mengubah data') {
+      if (isAdminUnlocked()) return true;
+      showToast(`Aktifkan Mode Admin (PIN) dulu untuk ${actionLabel}.`, 'warning');
+      openCloudModal(true);
+      return false;
+    }
 
     function loadData() {
       try {
@@ -729,16 +930,312 @@
         console.error('Gagal membaca localStorage:', err);
       }
       items = buildDefaultItems();
-      saveData();
+      saveLocalOnly();
     }
 
-    function saveData() {
+    function saveLocalOnly() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
       } catch (err) {
         console.error('Gagal menyimpan ke localStorage:', err);
         showToast('Gagal menyimpan ke browser storage!', 'error');
       }
+    }
+
+    function saveData(immediateSync = false) {
+      saveLocalOnly();
+      if (isAdminUnlocked()) {
+        if (immediateSync) {
+          clearTimeout(driveSyncTimer);
+          syncDataToDrive(false);
+        } else {
+          scheduleDriveSync();
+        }
+      }
+    }
+
+    function scheduleDriveSync() {
+      clearTimeout(driveSyncTimer);
+      setCloudStatus('loading', 'Menyimpan...');
+      driveSyncTimer = setTimeout(() => {
+        syncDataToDrive(false);
+      }, 650);
+    }
+
+    async function postToAppsScript(payload) {
+      const url = getAppsScriptUrl();
+      if (!url) throw new Error('URL Google Apps Script belum diatur.');
+
+      // Wajib text/plain agar browser tidak mengirim CORS preflight (OPTIONS) ke Google Apps Script
+      const response = await fetch(url, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+
+      const text = await response.text();
+      let result;
+      try {
+        result = JSON.parse(text);
+      } catch (err) {
+        throw new Error('Respons server bukan JSON. Pastikan Deploy Web App diset "Who has access: Anyone".');
+      }
+
+      if (!result.ok) {
+        const msg = result.error || 'Terjadi kesalahan pada Google Apps Script.';
+        if (/pin/i.test(msg)) {
+          handleInvalidPin(msg);
+        }
+        throw new Error(msg);
+      }
+      return result;
+    }
+
+    function handleInvalidPin(msg) {
+      adminPin = '';
+      localStorage.removeItem(ADMIN_PIN_LOCAL_KEY);
+      sessionStorage.removeItem(ADMIN_PIN_SESSION_KEY);
+      updateAdminUI();
+      setCloudStatus('error', 'PIN Admin Salah');
+      showToast(msg || 'PIN Admin salah! Silakan masukkan ulang.', 'error');
+      openCloudModal(true);
+    }
+
+    async function fetchFromDrive(showNotify = false) {
+      const url = getAppsScriptUrl();
+      if (!url) {
+        setCloudStatus('error', 'URL Belum Diatur');
+        return;
+      }
+
+      setCloudStatus('loading', 'Memuat Drive...');
+      try {
+        const response = await fetch(url + '?t=' + Date.now(), {
+          method: 'GET',
+          redirect: 'follow'
+        });
+        const text = await response.text();
+        const result = JSON.parse(text);
+
+        if (!result.ok) {
+          throw new Error(result.error || 'Gagal memuat data Drive.');
+        }
+
+        if (result.exists && Array.isArray(result.data) && result.data.length > 0) {
+          driveHasData = true;
+          items = result.data;
+          saveLocalOnly();
+          renderAll();
+          lastSyncLabel = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          setCloudStatus('synced', 'Drive Tersinkron');
+          document.getElementById('driveSetupBanner')?.classList.add('hidden');
+          if (showNotify) showToast(`Data terbaru dimuat dari Google Drive (${items.length} judul)!`, 'success');
+        } else {
+          driveHasData = false;
+          setCloudStatus('empty', 'Drive Kosong');
+          document.getElementById('driveSetupBanner')?.classList.remove('hidden');
+          if (showNotify) showToast('Folder Drive belum berisi marvel_data.json. Klik Upload Data ke Drive.', 'info');
+        }
+      } catch (err) {
+        console.error('Fetch Drive error:', err);
+        setCloudStatus('error', 'Mode Lokal (Offline)');
+        if (showNotify) showToast('Gagal terhubung ke Google Drive: ' + err.message, 'error');
+      }
+    }
+
+    async function syncDataToDrive(showNotify = false) {
+      if (!isAdminUnlocked()) {
+        if (showNotify) requireAdmin('menyimpan data ke Google Drive');
+        return false;
+      }
+
+      if (isDriveSyncing) {
+        pendingDriveSync = true;
+        return false;
+      }
+
+      isDriveSyncing = true;
+      setCloudStatus('loading', 'Menyimpan ke Drive...');
+      const btnPush = document.getElementById('btnPushDrive');
+      if (btnPush) btnPush.disabled = true;
+
+      try {
+        await postToAppsScript({
+          pin: adminPin,
+          action: 'saveData',
+          data: items
+        });
+
+        driveHasData = true;
+        lastSyncLabel = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        setCloudStatus('synced', 'Drive Tersinkron');
+        document.getElementById('driveSetupBanner')?.classList.add('hidden');
+        if (showNotify) showToast('Semua data & progres berhasil disimpan ke Google Drive!', 'success');
+        return true;
+      } catch (err) {
+        console.error('Sync Drive error:', err);
+        if (!/pin/i.test(err.message || '')) {
+          setCloudStatus('error', 'Gagal Sync Drive');
+          showToast('Tersimpan lokal, tapi gagal sync ke Drive: ' + err.message, 'error');
+        }
+        return false;
+      } finally {
+        isDriveSyncing = false;
+        if (btnPush) btnPush.disabled = false;
+        if (pendingDriveSync) {
+          pendingDriveSync = false;
+          syncDataToDrive(false);
+        }
+      }
+    }
+
+    async function uploadImageUrlToDrive(imageUrl, title) {
+      const cleanUrl = (imageUrl || '').trim();
+      if (!cleanUrl || isDriveHostedUrl(cleanUrl)) {
+        return { url: cleanUrl, savedToDrive: false };
+      }
+
+      setCloudStatus('loading', 'Simpan Foto ke Drive...');
+      const res = await postToAppsScript({
+        pin: adminPin,
+        action: 'saveImage',
+        imageUrl: cleanUrl,
+        title: title || 'poster'
+      });
+
+      const finalUrl = res.imageUrl || cleanUrl;
+      return {
+        url: finalUrl,
+        savedToDrive: isDriveHostedUrl(finalUrl)
+      };
+    }
+
+    async function migrateExternalImagesToDrive() {
+      if (!requireAdmin('memigrasi foto ke Google Drive')) return;
+
+      const targets = items
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => item.posterUrl && item.posterUrl.trim() !== '' && !isDriveHostedUrl(item.posterUrl));
+
+      const btn = document.getElementById('btnMigrateImages');
+      const progressEl = document.getElementById('migrateProgressText');
+
+      if (targets.length === 0) {
+        showToast('Tidak ada foto eksternal yang perlu dimigrasi (semua sudah di Drive atau kosong).', 'info');
+        await syncDataToDrive(true);
+        return;
+      }
+
+      if (btn) btn.disabled = true;
+      if (progressEl) {
+        progressEl.classList.remove('hidden');
+        progressEl.textContent = `Memulai migrasi ${targets.length} poster ke Google Drive...`;
+      }
+
+      let migratedCount = 0;
+      let fallbackCount = 0;
+
+      for (let i = 0; i < targets.length; i++) {
+        const { item, idx } = targets[i];
+        if (progressEl) {
+          progressEl.textContent = `Mengupload poster ${i + 1}/${targets.length}: ${item.title}...`;
+        }
+        try {
+          const res = await uploadImageUrlToDrive(item.posterUrl, item.title);
+          items[idx].posterUrl = res.url;
+          if (res.savedToDrive) migratedCount++;
+          else fallbackCount++;
+        } catch (err) {
+          if (/pin/i.test(err.message || '')) {
+            if (btn) btn.disabled = false;
+            if (progressEl) progressEl.classList.add('hidden');
+            return;
+          }
+          fallbackCount++;
+        }
+      }
+
+      saveLocalOnly();
+      renderAll();
+      if (progressEl) progressEl.textContent = 'Menyimpan marvel_data.json ke Google Drive...';
+      const synced = await syncDataToDrive(false);
+
+      if (btn) btn.disabled = false;
+      if (progressEl) {
+        progressEl.textContent = `Selesai! ${migratedCount} foto disimpan ke Drive${fallbackCount > 0 ? `, ${fallbackCount} memakai URL asli` : ''}.`;
+      }
+      if (synced) {
+        showToast(`Migrasi selesai! ${migratedCount} foto masuk Google Drive.`, 'success');
+      }
+    }
+
+    // Cloud Modal Controls
+    function openCloudModal(focusPin = false) {
+      updateAdminUI();
+      const urlInput = document.getElementById('appsScriptUrlInput');
+      if (urlInput) urlInput.value = getAppsScriptUrl();
+      const modal = document.getElementById('cloudModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (focusPin && !isAdminUnlocked()) {
+        setTimeout(() => document.getElementById('adminPinInput')?.focus(), 60);
+      }
+    }
+
+    function closeCloudModal() {
+      const modal = document.getElementById('cloudModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function unlockAdminMode(e) {
+      e.preventDefault();
+      const pinInput = document.getElementById('adminPinInput');
+      const remember = document.getElementById('rememberPinCheckbox').checked;
+      const entered = (pinInput.value || '').trim();
+      if (!entered) {
+        showToast('Masukkan ADMIN_PIN terlebih dahulu.', 'warning');
+        return;
+      }
+
+      adminPin = entered;
+      sessionStorage.setItem(ADMIN_PIN_SESSION_KEY, entered);
+      if (remember) {
+        localStorage.setItem(ADMIN_PIN_LOCAL_KEY, entered);
+      } else {
+        localStorage.removeItem(ADMIN_PIN_LOCAL_KEY);
+      }
+
+      pinInput.value = '';
+      updateAdminUI();
+      showToast('Mode Admin aktif! Perubahan akan otomatis tersinkron ke Google Drive.', 'success');
+    }
+
+    function lockAdminMode() {
+      adminPin = '';
+      sessionStorage.removeItem(ADMIN_PIN_SESSION_KEY);
+      localStorage.removeItem(ADMIN_PIN_LOCAL_KEY);
+      updateAdminUI();
+      showToast('Mode Admin dikunci (Mode Pengunjung).', 'info');
+    }
+
+    function saveAppsScriptUrl() {
+      const val = (document.getElementById('appsScriptUrlInput').value || '').trim();
+      if (!val || !val.startsWith('https://script.google.com/')) {
+        showToast('URL harus berawalan https://script.google.com/...', 'error');
+        return;
+      }
+      localStorage.setItem(SCRIPT_URL_KEY, val);
+      showToast('URL Apps Script disimpan! Memuat ulang dari Drive...', 'info');
+      fetchFromDrive(true);
+    }
+
+    function resetAppsScriptUrl() {
+      localStorage.removeItem(SCRIPT_URL_KEY);
+      document.getElementById('appsScriptUrlInput').value = DEFAULT_APPS_SCRIPT_URL;
+      showToast('URL Apps Script dikembalikan ke default.', 'info');
+      fetchFromDrive(true);
     }
 
     // =========================================================================
@@ -807,6 +1304,7 @@
             src="${escapeHtml(item.posterUrl)}"
             alt="${escapeHtml(item.title)}"
             loading="lazy"
+            referrerpolicy="no-referrer"
             class="w-full h-full object-cover"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
@@ -1223,6 +1721,7 @@
     // 7. INTERACTIONS: CHECKLIST, FILTERS, SCROLL, REORDER
     // =========================================================================
     function toggleWatched(id) {
+      if (!requireAdmin('mengubah status tontonan')) return;
       const idx = items.findIndex(i => i.id === id);
       if (idx === -1) return;
       items[idx].watched = !items[idx].watched;
@@ -1238,6 +1737,7 @@
     }
 
     function moveItem(id, delta) {
+      if (!requireAdmin('mengubah urutan')) return;
       const idx = items.findIndex(i => i.id === id);
       if (idx === -1) return;
       const targetIdx = idx + delta;
@@ -1304,6 +1804,7 @@
       e.preventDefault();
       e.currentTarget.classList.remove('drag-over');
       if (!draggedItemId || draggedItemId === targetId) return;
+      if (!requireAdmin('menukar urutan')) return;
 
       const fromIdx = items.findIndex(i => i.id === draggedItemId);
       const toIdx = items.findIndex(i => i.id === targetId);
@@ -1324,6 +1825,7 @@
     // 8. CRUD MODALS: CREATE / EDIT / QUICK POSTER / DELETE / RESET
     // =========================================================================
     function openItemModal(id = null) {
+      if (!requireAdmin(id ? 'mengedit judul' : 'menambah judul baru')) return;
       const modal = document.getElementById('itemModal');
       const isEdit = Boolean(id);
       const item = isEdit ? items.find(i => i.id === id) : null;
@@ -1373,8 +1875,10 @@
       );
     }
 
-    function saveItemForm(e) {
+    async function saveItemForm(e) {
       e.preventDefault();
+      if (!requireAdmin('menyimpan perubahan')) return;
+
       const id = document.getElementById('formItemId').value;
       const title = document.getElementById('formTitle').value.trim();
       if (!title) return;
@@ -1384,10 +1888,36 @@
       const universe = document.getElementById('formUniverse').value.trim() || 'Earth-616';
       const timeline = document.getElementById('formTimeline').value.trim() || '-';
       const sub = document.getElementById('formSub').value.trim();
-      const posterUrl = document.getElementById('formPosterUrl').value.trim();
+      let posterUrl = document.getElementById('formPosterUrl').value.trim();
       const reason = document.getElementById('formReason').value.trim();
       const watched = document.getElementById('formWatched').checked;
       let targetOrder = parseInt(document.getElementById('formOrder').value, 10);
+
+      const submitBtn = document.getElementById('saveItemSubmitBtn');
+      const originalBtnText = submitBtn ? submitBtn.textContent : 'Simpan Perubahan';
+
+      if (posterUrl && !isDriveHostedUrl(posterUrl)) {
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Menyimpan foto ke Drive...';
+        }
+        try {
+          const uploadRes = await uploadImageUrlToDrive(posterUrl, title);
+          posterUrl = uploadRes.url;
+        } catch (err) {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalBtnText;
+          }
+          if (/pin/i.test(err.message || '')) return;
+          showToast('Upload gambar ke Drive gagal, menggunakan URL asli.', 'warning');
+        }
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
 
       if (id) {
         const oldIdx = items.findIndex(i => i.id === id);
@@ -1413,13 +1943,14 @@
         showToast(`"${title}" ditambahkan di urutan #${clampedIdx + 1}`, 'success');
       }
 
-      saveData();
       closeItemModal();
       renderAll();
+      saveData(true);
     }
 
     // Quick Poster Modal
     function openPosterModal(id) {
+      if (!requireAdmin('mengganti link foto poster')) return;
       const item = items.find(i => i.id === id);
       if (!item) return;
       document.getElementById('posterModalItemId').value = id;
@@ -1456,20 +1987,60 @@
       updateQuickPosterPreview();
     }
 
-    function saveQuickPoster(e) {
+    async function saveQuickPoster(e) {
       e.preventDefault();
+      if (!requireAdmin('menyimpan foto poster')) return;
+
       const id = document.getElementById('posterModalItemId').value;
       const idx = items.findIndex(i => i.id === id);
       if (idx === -1) return;
-      items[idx].posterUrl = document.getElementById('quickPosterInput').value.trim();
-      saveData();
+
+      let posterUrl = document.getElementById('quickPosterInput').value.trim();
+      const submitBtn = document.getElementById('savePosterSubmitBtn');
+      const originalBtnText = submitBtn ? submitBtn.textContent : 'Simpan ke Drive';
+      let savedToDrive = false;
+
+      if (posterUrl && !isDriveHostedUrl(posterUrl)) {
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Menyimpan ke Drive...';
+        }
+        try {
+          const uploadRes = await uploadImageUrlToDrive(posterUrl, items[idx].title);
+          posterUrl = uploadRes.url;
+          savedToDrive = uploadRes.savedToDrive;
+        } catch (err) {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalBtnText;
+          }
+          if (/pin/i.test(err.message || '')) return;
+          showToast('Gagal download ke Drive, menyimpan URL asli saja.', 'warning');
+        }
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+
+      items[idx].posterUrl = posterUrl;
       closePosterModal();
       renderAll();
-      showToast('Link poster berhasil diperbarui!', 'success');
+      saveData(true);
+
+      if (!posterUrl) {
+        showToast('Foto poster dihapus (kembali ke placeholder).', 'info');
+      } else if (savedToDrive) {
+        showToast('Poster otomatis tersimpan di Google Drive & tersinkron!', 'success');
+      } else {
+        showToast('Link poster diperbarui & tersinkron ke Google Drive!', 'success');
+      }
     }
 
     // Confirmation Modal (Delete & Reset)
     function openDeleteModal(id) {
+      if (!requireAdmin('menghapus judul')) return;
       const item = items.find(i => i.id === id);
       if (!item) return;
       document.getElementById('confirmModalTitle').textContent = 'Hapus Judul';
@@ -1479,7 +2050,7 @@
       btn.textContent = 'Ya, Hapus';
       btn.onclick = () => {
         items = items.filter(i => i.id !== id);
-        saveData();
+        saveData(true);
         closeConfirmModal();
         renderAll();
         showToast(`"${item.title}" dihapus.`, 'warning');
@@ -1490,6 +2061,7 @@
     }
 
     function openResetModal() {
+      if (!requireAdmin('mereset data')) return;
       document.getElementById('confirmModalTitle').textContent = 'Reset Data Default';
       document.getElementById('confirmModalMessage').textContent =
         'Semua checklist, link poster, dan editan kustom akan dihapus lalu dikembalikan ke 138 urutan default Road to Secret Wars. Lanjutkan?';
@@ -1497,7 +2069,7 @@
       btn.textContent = 'Ya, Reset Semua';
       btn.onclick = () => {
         items = buildDefaultItems();
-        saveData();
+        saveData(true);
         closeConfirmModal();
         clearFilters();
         showToast('Data berhasil di-reset ke 138 judul default!', 'info');
@@ -1533,7 +2105,16 @@
       }
     }
 
+    function triggerImportJSON() {
+      if (!requireAdmin('mengimpor data JSON')) return;
+      document.getElementById('importFileInput').click();
+    }
+
     function importJSON(event) {
+      if (!requireAdmin('mengimpor data JSON')) {
+        event.target.value = '';
+        return;
+      }
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -1544,7 +2125,7 @@
             throw new Error('Format tidak valid');
           }
           items = parsed;
-          saveData();
+          saveData(true);
           renderAll();
           showToast(`Berhasil mengimpor ${items.length} judul!`, 'success');
         } catch (err) {
@@ -1557,11 +2138,22 @@
     }
 
     // =========================================================================
-    // 10. INITIALIZE APP
+    // 10. INITIALIZE APP & KEYBOARD SHORTCUTS
     // =========================================================================
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeItemModal();
+        closePosterModal();
+        closeConfirmModal();
+        closeCloudModal();
+      }
+    });
+
     window.addEventListener('DOMContentLoaded', () => {
       loadData();
+      updateAdminUI();
       renderAll();
+      fetchFromDrive(false);
     });
   </script>
 </body>
